@@ -1,0 +1,60 @@
+{
+  "rootId": "human-body",
+  "nodes": [
+    {
+      "id": "human-body",
+      "kind": "organism",
+      "label": "Human body — one genome, many cell types",
+      "summary": "Explore the hierarchy from organism to germ layer, cell type, instance, and mechanism."
+    },
+    { "id": "ectoderm", "kind": "germ_layer", "parentId": "human-body", "label": "Ectoderm" },
+    { "id": "mesoderm", "kind": "germ_layer", "parentId": "human-body", "label": "Mesoderm" },
+    { "id": "endoderm", "kind": "germ_layer", "parentId": "human-body", "label": "Endoderm" },
+    {
+      "id": "hepatocyte",
+      "kind": "cell_type",
+      "parentId": "endoderm",
+      "label": "Hepatocyte (liver cell)",
+      "summary": "Two zones, one shared mechanism template."
+    },
+    {
+      "id": "hepatocyte-periportal",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Hepatocyte — periportal zone (oxygen-rich, near incoming blood)",
+      "oxygen": { "level": "HIGH oxygen", "effect": "HIF mostly destroyed → EPO off" }
+    },
+    {
+      "id": "hepatocyte-pericentral",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Hepatocyte — pericentral zone (oxygen-poor, near the central vein)",
+      "oxygen": { "level": "LOWER oxygen", "effect": "More HIF survives" }
+    },
+    {
+      "id": "hif-oxygen-sensing",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "HIF oxygen sensing",
+      "summary": "Same mechanism, two settings.",
+      "parts": ["hif-2a", "phd-egln1", "vhl-complex", "epo-gene"]
+    },
+    { "id": "hif-2a", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "HIF-2α", "summary": "sensor protein, destroyed when oxygen is present" },
+    { "id": "phd-egln1", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "PHD enzymes/EGLN1", "summary": "tag HIF for destruction, REQUIRE oxygen" },
+    { "id": "vhl-complex", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "VHL complex", "summary": "sends tagged HIF to the proteasome" },
+    { "id": "epo-gene", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "EPO gene", "summary": "makes erythropoietin" }
+  ],
+  "edges": [
+    { "id": "e-root-ecto", "source": "ectoderm", "target": "human-body", "type": "part_of" },
+    { "id": "e-root-meso", "source": "mesoderm", "target": "human-body", "type": "part_of" },
+    { "id": "e-root-endo", "source": "endoderm", "target": "human-body", "type": "part_of" },
+    { "id": "e-hepatocyte-endo", "source": "hepatocyte", "target": "endoderm", "type": "part_of" },
+    { "id": "e-periportal-hepatocyte", "source": "hepatocyte-periportal", "target": "hepatocyte", "type": "part_of" },
+    { "id": "e-pericentral-hepatocyte", "source": "hepatocyte-pericentral", "target": "hepatocyte", "type": "part_of" },
+    { "id": "e-hif-hepatocyte", "source": "hif-oxygen-sensing", "target": "hepatocyte", "type": "occurs_in" },
+    { "id": "e-periportal-hif", "source": "hepatocyte-periportal", "target": "hif-oxygen-sensing", "type": "instance_of" },
+    { "id": "e-pericentral-hif", "source": "hepatocyte-pericentral", "target": "hif-oxygen-sensing", "type": "instance_of" },
+    { "id": "e-phd-hif", "source": "phd-egln1", "target": "hif-2a", "type": "inhibits", "label": "only when oxygen present" },
+    { "id": "e-hif-epo", "source": "hif-2a", "target": "epo-gene", "type": "activates" }
+  ]
+}
