@@ -12,5 +12,15 @@
   "phd-egln1": { "x": 0, "y": 0, "width": 300, "height": 150 },
   "hif-2a": { "x": 420, "y": 0, "width": 300, "height": 150 },
   "epo-gene": { "x": 840, "y": 0, "width": 300, "height": 150 },
-  "vhl-complex": { "x": 420, "y": 310, "width": 300, "height": 150 }
+  "vhl-complex": { "x": 420, "y": 310, "width": 300, "height": 150 },
+  "apap-periportal": { "x": 0, "y": 900, "width": 390, "height": 380 },
+  "apap-pericentral": { "x": 450, "y": 900, "width": 390, "height": 380 },
+  "apap-dose": { "x": 1300, "y": 680, "width": 350, "height": 180 },
+  "apap-handling": { "x": 1300, "y": 900, "width": 520, "height": 600 },
+  "ugt-enzymes": { "x": 0, "y": 0, "width": 320, "height": 170 },
+  "sult-enzymes": { "x": 370, "y": 0, "width": 320, "height": 170 },
+  "cyp2e1": { "x": 0, "y": 280, "width": 320, "height": 190 },
+  "napqi": { "x": 950, "y": 400, "width": 320, "height": 190 },
+  "nac": { "x": 0, "y": 510, "width": 320, "height": 190 },
+  "glutathione": { "x": 450, "y": 510, "width": 320, "height": 190 }
 }

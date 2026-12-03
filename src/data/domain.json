@@ -62,7 +62,59 @@
     { "id": "hif-2a", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "HIF-2α", "summary": "sensor protein, destroyed when oxygen is present" },
     { "id": "phd-egln1", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "PHD enzymes/EGLN1", "summary": "tag HIF for destruction, REQUIRE oxygen" },
     { "id": "vhl-complex", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "VHL complex", "summary": "sends tagged HIF to the proteasome" },
-    { "id": "epo-gene", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "EPO gene", "summary": "makes erythropoietin; kidney REP cell's specialty; minor adult-liver contribution (~10%)" }
+    { "id": "epo-gene", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "EPO gene", "summary": "makes erythropoietin; kidney REP cell's specialty; minor adult-liver contribution (~10%)" },
+    {
+      "id": "apap-handling",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Acetaminophen handling — the three exits and the shield",
+      "summary": "A drug arrives as a dose over time. Two safe exits (glucuronidation, sulfation) compete with a toxic side channel (CYP2E1 → NAPQI). A finite glutathione shield absorbs the side channel — until it runs out.",
+      "settings": [
+        { "label": "Glucuronidation share", "value": "~45–55% of dose", "tag": "FACT" },
+        { "label": "Sulfation share", "value": "~30% of dose — saturates FIRST as dose rises", "tag": "FACT" },
+        { "label": "CYP side channel", "value": "~5–15% of dose → NAPQI", "tag": "FACT" },
+        { "label": "GSH danger threshold", "value": "injury begins below ~30% of normal GSH", "tag": "FACT" },
+        { "label": "Per-zone NAPQI production rate", "value": "never directly measured", "tag": "UNKNOWN" }
+      ],
+      "parts": ["ugt-enzymes", "sult-enzymes", "cyp2e1", "napqi", "glutathione", "nac"]
+    },
+    { "id": "apap-dose", "kind": "external_factor", "parentId": "hepatocyte", "label": "External factor: APAP dose",
+      "settings": [
+        { "label": "Therapeutic", "value": "≤ ~4 g/day (adult)", "tag": "FACT" },
+        { "label": "Danger line, single ingestion", "value": ">150 mg/kg", "tag": "FACT" },
+        { "label": "Peak blood level", "value": "~90 min; half-life 1.5–3 h", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "apap-periportal",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "APAP in the periportal hepatocyte",
+      "settings": [
+        { "label": "CYP2E1", "value": "LOW", "tag": "FACT" },
+        { "label": "NAPQI flow", "value": "small — shield holds", "tag": "FACT" },
+        { "label": "Outcome in overdose", "value": "usually survives", "tag": "FACT" }
+      ],
+      "note": "Small side channel, full oxygen reserve."
+    },
+    {
+      "id": "apap-pericentral",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "APAP in the pericentral hepatocyte",
+      "settings": [
+        { "label": "CYP2E1", "value": "HIGH — widest side channel", "tag": "FACT" },
+        { "label": "Oxygen reserve", "value": "LOWEST (board 1's dial)", "tag": "FACT" },
+        { "label": "Outcome in overdose", "value": "dies first — centrilobular (zone 3) necrosis", "tag": "FACT" }
+      ],
+      "note": "The injury pattern is a photograph of the CYP2E1 gradient."
+    },
+    { "id": "ugt-enzymes", "kind": "part", "parentId": "apap-handling", "label": "UGT enzymes", "summary": "safe exit 1: glucuronidation, the main exit" },
+    { "id": "sult-enzymes", "kind": "part", "parentId": "apap-handling", "label": "SULT enzymes", "summary": "safe exit 2: sulfation, low capacity, saturates first" },
+    { "id": "cyp2e1", "kind": "part", "parentId": "apap-handling", "label": "CYP2E1", "summary": "the side channel: oxidises APAP to NAPQI; concentrated in the pericentral zone; induced by chronic alcohol" },
+    { "id": "napqi", "kind": "part", "parentId": "apap-handling", "label": "NAPQI", "summary": "reactive intermediate; attacks proteins on contact" },
+    { "id": "glutathione", "kind": "part", "parentId": "apap-handling", "label": "Glutathione (GSH)", "summary": "the shield: neutralises NAPQI on contact; finite stockpile, rebuilt from cysteine" },
+    { "id": "nac", "kind": "part", "parentId": "apap-handling", "label": "N-acetylcysteine (NAC)", "summary": "the antidote: resupplies cysteine, refills the shield; best within ~8 hours" }
   ],
   "edges": [
     { "id": "e-root-ecto", "source": "ectoderm", "target": "human-body", "type": "part_of" },
@@ -77,6 +129,13 @@
     { "id": "e-periportal-oxygen", "source": "hepatocyte-periportal", "target": "oxygen-dial-periportal", "type": "sets", "label": "location —sets→ oxygen dial" },
     { "id": "e-pericentral-oxygen", "source": "hepatocyte-pericentral", "target": "oxygen-dial-pericentral", "type": "sets", "label": "location —sets→ oxygen dial" },
     { "id": "e-phd-hif", "source": "phd-egln1", "target": "hif-2a", "type": "inhibits", "label": "only when oxygen present" },
-    { "id": "e-hif-epo", "source": "hif-2a", "target": "epo-gene", "type": "activates", "label": "minor adult-liver contribution (~10%)" }
+    { "id": "e-hif-epo", "source": "hif-2a", "target": "epo-gene", "type": "activates", "label": "minor adult-liver contribution (~10%)" },
+    { "id": "e-cyp2e1-napqi", "source": "cyp2e1", "target": "napqi", "type": "activates", "label": "produces" },
+    { "id": "e-gsh-napqi", "source": "glutathione", "target": "napqi", "type": "inhibits", "label": "neutralises on contact" },
+    { "id": "e-nac-gsh", "source": "nac", "target": "glutathione", "type": "activates", "label": "refills the shield" },
+    { "id": "e-dose-apap", "source": "apap-dose", "target": "apap-handling", "type": "sets", "label": "dose sets the race" },
+    { "id": "e-periportal-apap", "source": "apap-periportal", "target": "apap-handling", "type": "instance_of" },
+    { "id": "e-pericentral-apap", "source": "apap-pericentral", "target": "apap-handling", "type": "instance_of" },
+    { "id": "e-oxygen-apap", "source": "oxygen-dial-pericentral", "target": "apap-handling", "type": "sets", "label": "low oxygen — least reserve when the shield fails" }
   ]
 }
