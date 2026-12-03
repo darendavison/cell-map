@@ -5,7 +5,8 @@ import domainData from './data/domain.json'
 import layoutData from './data/layout.json'
 import './App.css'
 
-type EdgeType = 'part_of' | 'activates' | 'inhibits' | 'occurs_in' | 'instance_of'
+type EdgeType = 'part_of' | 'activates' | 'inhibits' | 'occurs_in' | 'instance_of' | 'sets'
+type Setting = { label: string; value: string; tag: 'FACT' | 'ESTIMATE' | 'UNKNOWN' }
 type DomainNode = {
   id: string
   kind: string
@@ -14,6 +15,8 @@ type DomainNode = {
   summary?: string
   eyebrow?: string
   oxygen?: { level: string; effect: string }
+  settings?: Setting[]
+  note?: string
   parts?: string[]
 }
 type DomainEdge = { id: string; source: string; target: string; type: EdgeType; label?: string }
@@ -23,24 +26,37 @@ const layout = layoutData as Record<string, { x: number; y: number; width: numbe
 const nodeById = new Map(domain.nodes.map((node) => [node.id, node]))
 const edgeColors: Record<EdgeType, string> = {
   part_of: '#8c9eab', activates: '#2aa88c', inhibits: '#d87865',
-  occurs_in: '#6c8bd8', instance_of: '#ad84d7',
+  occurs_in: '#6c8bd8', instance_of: '#ad84d7', sets: '#d39b47',
 }
 
 function CellCard({ data }: NodeProps<Node<CardData>>) {
   const { item, hasChildren, onOpen } = data
   return <article className={`cell-card cell-card--${item.kind}`}>
-    <Handle type="target" position={Position.Left} className="card-handle" />
+    <Handle type="target" position={Position.Left} id="left" className="card-handle" />
+    <Handle type="target" position={Position.Top} id="top" className="card-handle" />
     <div className="card-topline"><span className="card-kind">{item.eyebrow ?? item.kind.replaceAll('_', ' ')}</span>{hasChildren && <span>↗</span>}</div>
     <h2>{item.label}</h2>
     {item.summary && <p className="card-summary">{item.summary}</p>}
     {item.oxygen && <div className="oxygen-block"><span className="oxygen-label">Oxygen dial</span><strong>{item.oxygen.level}</strong><span>{item.oxygen.effect}</span></div>}
+    {item.settings && <div className="settings-block">
+      <div className="settings-heading">Settings</div>
+      <table className="settings-table"><tbody>{item.settings.map((setting, index) =>
+        <tr key={`${setting.label}-${index}`}>
+          <th scope="row">{setting.label}</th>
+          <td>{setting.value}</td>
+          <td><span className={`setting-tag setting-tag--${setting.tag.toLowerCase()}`}>{setting.tag}</span></td>
+        </tr>
+      )}</tbody></table>
+    </div>}
     {item.parts && <div className="parts-table"><div className="parts-heading">Parts</div>{item.parts.map((id) => {
       const part = nodeById.get(id)
       if (!part) throw new Error(`Missing mechanism part ${id}`)
       return <div className="part-row" key={id}><strong>{part.label}</strong><span>{part.summary}</span></div>
     })}</div>}
+    {item.note && <p className="card-note">{item.note}</p>}
     {hasChildren && <button className="open-button nodrag" onClick={() => onOpen(item.id)} type="button">Open sub-board <span aria-hidden="true">→</span></button>}
-    <Handle type="source" position={Position.Right} className="card-handle" />
+    <Handle type="source" position={Position.Right} id="right" className="card-handle" />
+    <Handle type="source" position={Position.Bottom} id="bottom" className="card-handle" />
   </article>
 }
 const nodeTypes = { card: CellCard }
@@ -62,6 +78,8 @@ function makeBoard(boardId: string, onOpen: (id: string) => void) {
   })
   const edges: Edge[] = domain.edges.filter((edge) => ids.has(edge.source) && ids.has(edge.target)).map((edge) => ({
     id: edge.id, source: edge.source, target: edge.target, type: 'smoothstep',
+    sourceHandle: edge.type === 'sets' ? 'bottom' : 'right',
+    targetHandle: edge.type === 'sets' ? 'top' : 'left',
     label: edge.label ?? edge.type.replaceAll('_', ' '),
     labelStyle: { fill: '#334451', fontSize: 12, fontWeight: 600 },
     labelBgStyle: { fill: '#ffffff', fillOpacity: 0.94 }, labelBgPadding: [8, 4],

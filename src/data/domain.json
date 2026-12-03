@@ -22,27 +22,47 @@
       "kind": "instance",
       "parentId": "hepatocyte",
       "label": "Hepatocyte — periportal zone (oxygen-rich, near incoming blood)",
-      "oxygen": { "level": "HIGH oxygen", "effect": "HIF mostly destroyed → EPO off" }
+      "oxygen": { "level": "HIGH oxygen", "effect": "HIF mostly destroyed" },
+      "settings": [
+        { "label": "Oxygen", "value": "HIGH, ~60–65 mmHg", "tag": "ESTIMATE" },
+        { "label": "PHD destruction", "value": "FAST — HIF tagged as fast as it is made", "tag": "FACT" },
+        { "label": "Steady-state HIF", "value": "very low", "tag": "FACT" },
+        { "label": "Zone programme", "value": "oxidative metabolism + gluconeogenesis", "tag": "FACT" },
+        { "label": "Zone marker", "value": "CPS1 (urea cycle)", "tag": "FACT" },
+        { "label": "Per-zone HIF copy numbers", "value": "UNKNOWN", "tag": "UNKNOWN" }
+      ],
+      "note": "Per-zone HIF copy numbers: UNKNOWN. Zone boundaries are a gradient, not a wall."
     },
     {
       "id": "hepatocyte-pericentral",
       "kind": "instance",
       "parentId": "hepatocyte",
       "label": "Hepatocyte — pericentral zone (oxygen-poor, near the central vein)",
-      "oxygen": { "level": "LOWER oxygen", "effect": "More HIF survives" }
+      "oxygen": { "level": "LOWER oxygen", "effect": "More HIF survives" },
+      "settings": [
+        { "label": "Oxygen", "value": "LOW, ~30–35 mmHg", "tag": "ESTIMATE" },
+        { "label": "PHD destruction", "value": "SLOWER — tagging lags production", "tag": "FACT" },
+        { "label": "Steady-state HIF", "value": "measurably higher (dimmer part-way up)", "tag": "FACT" },
+        { "label": "Zone programme", "value": "glycolysis + lipogenesis + detox", "tag": "FACT" },
+        { "label": "Zone markers", "value": "GLUL (glutamine synthetase), CYP2E1", "tag": "FACT" },
+        { "label": "Per-zone HIF copy numbers", "value": "UNKNOWN", "tag": "UNKNOWN" }
+      ],
+      "note": "Per-zone HIF copy numbers: UNKNOWN. Zone boundaries are a gradient, not a wall."
     },
     {
       "id": "hif-oxygen-sensing",
       "kind": "mechanism_template",
       "parentId": "hepatocyte",
       "label": "HIF oxygen sensing",
-      "summary": "Same mechanism, two settings.",
+      "summary": "Hepatocyte targets open: metabolic set (glycolysis genes LDHA/PDK1 class, VEGFA). EPO is a minor adult-liver contribution (~10%), not the main target here; EPO is the kidney REP cell's specialty.",
       "parts": ["hif-2a", "phd-egln1", "vhl-complex", "epo-gene"]
     },
+    { "id": "oxygen-dial-periportal", "kind": "oxygen_dial", "parentId": "hepatocyte", "label": "Oxygen dial — periportal", "summary": "HIGH, ~60–65 mmHg (ESTIMATE)" },
+    { "id": "oxygen-dial-pericentral", "kind": "oxygen_dial", "parentId": "hepatocyte", "label": "Oxygen dial — pericentral", "summary": "LOW, ~30–35 mmHg (ESTIMATE)" },
     { "id": "hif-2a", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "HIF-2α", "summary": "sensor protein, destroyed when oxygen is present" },
     { "id": "phd-egln1", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "PHD enzymes/EGLN1", "summary": "tag HIF for destruction, REQUIRE oxygen" },
     { "id": "vhl-complex", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "VHL complex", "summary": "sends tagged HIF to the proteasome" },
-    { "id": "epo-gene", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "EPO gene", "summary": "makes erythropoietin" }
+    { "id": "epo-gene", "kind": "part", "parentId": "hif-oxygen-sensing", "label": "EPO gene", "summary": "makes erythropoietin; kidney REP cell's specialty; minor adult-liver contribution (~10%)" }
   ],
   "edges": [
     { "id": "e-root-ecto", "source": "ectoderm", "target": "human-body", "type": "part_of" },
@@ -54,7 +74,9 @@
     { "id": "e-hif-hepatocyte", "source": "hif-oxygen-sensing", "target": "hepatocyte", "type": "occurs_in" },
     { "id": "e-periportal-hif", "source": "hepatocyte-periportal", "target": "hif-oxygen-sensing", "type": "instance_of" },
     { "id": "e-pericentral-hif", "source": "hepatocyte-pericentral", "target": "hif-oxygen-sensing", "type": "instance_of" },
+    { "id": "e-periportal-oxygen", "source": "hepatocyte-periportal", "target": "oxygen-dial-periportal", "type": "sets", "label": "location —sets→ oxygen dial" },
+    { "id": "e-pericentral-oxygen", "source": "hepatocyte-pericentral", "target": "oxygen-dial-pericentral", "type": "sets", "label": "location —sets→ oxygen dial" },
     { "id": "e-phd-hif", "source": "phd-egln1", "target": "hif-2a", "type": "inhibits", "label": "only when oxygen present" },
-    { "id": "e-hif-epo", "source": "hif-2a", "target": "epo-gene", "type": "activates" }
+    { "id": "e-hif-epo", "source": "hif-2a", "target": "epo-gene", "type": "activates", "label": "minor adult-liver contribution (~10%)" }
   ]
 }
