@@ -28,6 +28,7 @@
         { "label": "PHD destruction", "value": "FAST — HIF tagged as fast as it is made", "tag": "FACT" },
         { "label": "Steady-state HIF", "value": "very low", "tag": "FACT" },
         { "label": "Zone programme", "value": "oxidative metabolism + gluconeogenesis", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "glucose-making + urea programmes OPEN; fat-making + detox programmes mostly SHUT", "tag": "FACT" },
         { "label": "Zone marker", "value": "CPS1 (urea cycle)", "tag": "FACT" },
         { "label": "Per-zone HIF copy numbers", "value": "UNKNOWN", "tag": "UNKNOWN" }
       ],
@@ -44,6 +45,7 @@
         { "label": "PHD destruction", "value": "SLOWER — tagging lags production", "tag": "FACT" },
         { "label": "Steady-state HIF", "value": "measurably higher (dimmer part-way up)", "tag": "FACT" },
         { "label": "Zone programme", "value": "glycolysis + lipogenesis + detox", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "glycolysis + fat-making + detox programmes OPEN (the GLUL / CYP2E1 neighbourhoods); glucose-making mostly SHUT", "tag": "FACT" },
         { "label": "Zone markers", "value": "GLUL (glutamine synthetase), CYP2E1", "tag": "FACT" },
         { "label": "Per-zone HIF copy numbers", "value": "UNKNOWN", "tag": "UNKNOWN" }
       ],
@@ -92,6 +94,7 @@
       "label": "APAP in the periportal hepatocyte",
       "settings": [
         { "label": "CYP2E1", "value": "LOW", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "same cell, same shape as the periportal HIF instance: glucose-making + urea OPEN; detox mostly SHUT", "tag": "FACT" },
         { "label": "NAPQI flow", "value": "small — shield holds", "tag": "FACT" },
         { "label": "Outcome in overdose", "value": "usually survives", "tag": "FACT" }
       ],
@@ -104,6 +107,7 @@
       "label": "APAP in the pericentral hepatocyte",
       "settings": [
         { "label": "CYP2E1", "value": "HIGH — widest side channel", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "same cell, same shape as the pericentral HIF instance: detox neighbourhood OPEN — which is why CYP2E1 is here to be used", "tag": "FACT" },
         { "label": "Oxygen reserve", "value": "LOWEST (board 1's dial)", "tag": "FACT" },
         { "label": "Outcome in overdose", "value": "dies first — centrilobular (zone 3) necrosis", "tag": "FACT" }
       ],
