@@ -445,6 +445,69 @@
       ],
       "note": "This cell's heme line feeds its own detox enzymes. The marrow's line, the same eight steps with ALAS2 instead, feeds haemoglobin."
     }
+,
+    {
+      "id": "bile-acid-handling",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Bile acids — the recycling loop with a throttle",
+      "summary": "The liver's way of getting rid of cholesterol: turn it into bile acids, ship them to the gut to dissolve fat, and reclaim ~95% of them through the portal blood. A 2–4 g pool does a day's work 4–12 times over.",
+      "settings": [
+        { "label": "Synthesis", "value": "CYP7A1 rate-limiting, classic route ~90–95%; CYP27A1 alternative ~5–10%", "tag": "FACT" },
+        { "label": "Pool", "value": "2–4 g; CA ~40% : CDCA ~40% : DCA ~20%", "tag": "FACT" },
+        { "label": "Recycling", "value": "~95% reclaimed in the ileum; pool cycles 4–12 times per day", "tag": "FACT" },
+        { "label": "Daily balance", "value": "0.2–0.6 g made = 0.2–0.6 g lost in faeces", "tag": "FACT" },
+        { "label": "Throttle", "value": "FXR–SHP + ileal FGF19 brake CYP7A1; FXR induces BSEP", "tag": "FACT" },
+        { "label": "Per-cell synthesis rate by zone", "value": "not directly measured", "tag": "UNKNOWN" }
+      ],
+      "parts": ["cyp7a1-classic", "cyp27a1-alternative", "conjugation-baat", "bsep-export", "ileal-return", "fxr-throttle"]
+    },
+    { "id": "cyp7a1-classic", "kind": "part", "parentId": "bile-acid-handling", "label": "CYP7A1, classic route", "summary": "cholesterol 7-alpha-hydroxylase — the rate-limiting first step; CYP8B1 decides the CA/CDCA split" },
+    { "id": "cyp27a1-alternative", "kind": "part", "parentId": "bile-acid-handling", "label": "CYP27A1, alternative route", "summary": "the mitochondrial back road; makes mostly CDCA" },
+    { "id": "conjugation-baat", "kind": "part", "parentId": "bile-acid-handling", "label": "BAAT conjugation", "summary": "glycine or taurine is added, ~3:1 in humans — makes bile acids soluble and trapped in the gut" },
+    { "id": "bsep-export", "kind": "part", "parentId": "bile-acid-handling", "label": "BSEP (ABCB11)", "summary": "the ATP pump that pushes conjugated bile acids into the canaliculus; its loss is PFIC2" },
+    { "id": "ileal-return", "kind": "part", "parentId": "bile-acid-handling", "label": "ASBT + NTCP return leg", "summary": "ASBT reclaims ~95% in the terminal ileum; NTCP takes them back up into the hepatocyte" },
+    { "id": "fxr-throttle", "kind": "part", "parentId": "bile-acid-handling", "label": "FXR + FGF19 throttle", "summary": "the product brakes its own production: FXR–SHP in the liver, FGF19 from the gut; FXR also speeds up BSEP" },
+    {
+      "id": "cholesterol-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: cholesterol",
+      "settings": [
+        { "label": "Role", "value": "the raw material — the liver is the only organ that can catabolise it", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "gut-microbes",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Neighbour: gut bacteria — the one-way step",
+      "settings": [
+        { "label": "Change", "value": "deconjugate + 7-alpha-dehydroxylate primary acids → DCA and LCA", "tag": "FACT" },
+        { "label": "Note", "value": "the liver never sees the originals again", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "gallbladder",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Neighbour: gallbladder — storage",
+      "settings": [
+        { "label": "Role", "value": "stores and concentrates bile between meals; CCK empties it after eating", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "bile-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Bile acids in the resting hepatocyte",
+      "settings": [
+        { "label": "CYP7A1", "value": "ON at replacement rate — making 0.2–0.6 g/day", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "CYP7A1 neighbourhood OPEN in zone 1", "tag": "FACT" },
+        { "label": "FXR brake", "value": "ON — the returning pool keeps synthesis at replacement level", "tag": "FACT" }
+      ],
+      "note": "Between meals the loop idles at replacement rate. After a meal the gallbladder empties, the pool cycles, and the returning acids re-apply the brake."
+    }
   ],
   "edges": [
     { "id": "e-wnt-frizzled", "source": "wnt-ligands", "target": "frizzled-lrp", "type": "activates", "label": "caught by" },
@@ -513,5 +576,17 @@
     { "id": "e-marrow-demand-heme-synthesis", "source": "marrow-demand", "target": "heme-synthesis", "type": "sets", "label": "the marrow's demand sets the line's pace" },
     { "id": "e-heme-resting-heme-synthesis", "source": "heme-resting", "target": "heme-synthesis", "type": "instance_of" },
     { "id": "e-heme-synthesis-apap-handling", "source": "heme-synthesis", "target": "apap-handling", "type": "sets", "label": "heme feeds the CYP detox enzymes" }
+,
+    { "id": "e-cyp7a1-classic-conjugation-baat", "source": "cyp7a1-classic", "target": "conjugation-baat", "type": "activates", "label": "the main line feeds conjugation" },
+    { "id": "e-cyp27a1-alternative-conjugation-baat", "source": "cyp27a1-alternative", "target": "conjugation-baat", "type": "activates", "label": "the back road joins the same line" },
+    { "id": "e-conjugation-baat-bsep-export", "source": "conjugation-baat", "target": "bsep-export", "type": "activates", "label": "conjugated acids are exported" },
+    { "id": "e-bsep-export-ileal-return", "source": "bsep-export", "target": "ileal-return", "type": "activates", "label": "bile leaves, is used, and comes home" },
+    { "id": "e-ileal-return-fxr-throttle", "source": "ileal-return", "target": "fxr-throttle", "type": "activates", "label": "the returning pool reports back" },
+    { "id": "e-fxr-throttle-cyp7a1-classic", "source": "fxr-throttle", "target": "cyp7a1-classic", "type": "inhibits", "label": "the throttle brakes synthesis" },
+    { "id": "e-cholesterol-supply-bile-acid-handling", "source": "cholesterol-supply", "target": "bile-acid-handling", "type": "sets", "label": "cholesterol sets the line's input" },
+    { "id": "e-gut-microbes-bile-acid-handling", "source": "gut-microbes", "target": "bile-acid-handling", "type": "sets", "label": "bacteria rewrite the returning pool" },
+    { "id": "e-gallbladder-bile-acid-handling", "source": "gallbladder", "target": "bile-acid-handling", "type": "sets", "label": "storage sets the timing" },
+    { "id": "e-bile-resting-bile-acid-handling", "source": "bile-resting", "target": "bile-acid-handling", "type": "instance_of" },
+    { "id": "e-bile-acid-handling-bilirubin-handling", "source": "bile-acid-handling", "target": "bilirubin-handling", "type": "sets", "label": "shares the canaliculus — BSEP beside MRP2" }
   ]
 }

@@ -78,5 +78,16 @@
   "hmbs": { "x": 1000, "y": 0, "width": 340, "height": 210 },
   "uros-urod": { "x": 1500, "y": 0, "width": 380, "height": 210 },
   "cpox-ppox": { "x": 2030, "y": 0, "width": 380, "height": 210 },
-  "fech": { "x": 2560, "y": 0, "width": 340, "height": 210 }
+  "fech": { "x": 2560, "y": 0, "width": 340, "height": 210 },
+  "bile-resting": { "x": 0, "y": 4400, "width": 600, "height": 460 },
+  "bile-acid-handling": { "x": 700, "y": 4400, "width": 650, "height": 950 },
+  "cholesterol-supply": { "x": 1450, "y": 4400, "width": 540, "height": 260 },
+  "gut-microbes": { "x": 1450, "y": 4710, "width": 540, "height": 260 },
+  "gallbladder": { "x": 1450, "y": 5020, "width": 540, "height": 260 },
+  "cyp7a1-classic": { "x": 0, "y": 0, "width": 340, "height": 210 },
+  "cyp27a1-alternative": { "x": 512, "y": 0, "width": 340, "height": 210 },
+  "conjugation-baat": { "x": 1024, "y": 0, "width": 340, "height": 210 },
+  "bsep-export": { "x": 1536, "y": 0, "width": 340, "height": 210 },
+  "ileal-return": { "x": 2048, "y": 0, "width": 340, "height": 210 },
+  "fxr-throttle": { "x": 2560, "y": 0, "width": 340, "height": 210 }
 }
