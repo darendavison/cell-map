@@ -283,6 +283,60 @@
         { "label": "Timescale", "value": "reticulocytes rise within ~10 days; haemoglobin in 2–6 weeks", "tag": "FACT" }
       ],
       "note": "This output is the blood-oxygen factor on the REP cell board, seen from the receiving end — loop 1 closes there. ~120 days later these cells die in the spleen and send bilirubin to the hepatocyte: loop 2, nominated."
+    },
+    {
+      "id": "iron-handling",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Iron handling — the supply chain's valve",
+      "summary": "No iron drain exists. Balance is kept at the tap: one hormone (hepcidin) removes the only exporter (ferroportin) at gut, macrophage, and liver.",
+      "settings": [
+        { "label": "The valve", "value": "ferroportin (SLC40A1) — the only cellular iron exporter in the body", "tag": "FACT" },
+        { "label": "The hormone", "value": "hepcidin (HAMP), made by hepatocytes, binds ferroportin and has it destroyed", "tag": "FACT" },
+        { "label": "Recycling flow", "value": "20–25 mg/day from macrophages eating dead red cells", "tag": "FACT" },
+        { "label": "Dietary entry", "value": "1–2 mg/day — a top-up, not the supply", "tag": "FACT" },
+        { "label": "Excretion", "value": "none regulated — losses are unregulated", "tag": "FACT" },
+        { "label": "Per-cell ferroportin copy numbers", "value": "not directly measured", "tag": "UNKNOWN" }
+      ],
+      "parts": ["hepcidin", "ferroportin", "bmp-control", "transferrin", "ferritin"]
+    },
+    { "id": "hepcidin", "kind": "part", "parentId": "iron-handling", "label": "Hepcidin", "summary": "the hormone: 25 amino acids; rises with iron stores and inflammation, falls with demand" },
+    { "id": "ferroportin", "kind": "part", "parentId": "iron-handling", "label": "Ferroportin", "summary": "the valve: the sole iron exporter, on gut cells, macrophages, and hepatocytes" },
+    { "id": "bmp-control", "kind": "part", "parentId": "iron-handling", "label": "BMP6 → HJV → SMAD (the control room)", "summary": "liver endothelial BMP6, read via hemojuvelin and SMADs, writes the hepcidin gene; HFE/TFR2 read plasma iron into the same dial" },
+    { "id": "transferrin", "kind": "part", "parentId": "iron-handling", "label": "Transferrin", "summary": "the delivery truck: carries iron in plasma; the pool is only ~3 mg but turns over constantly (ESTIMATE)" },
+    { "id": "ferritin", "kind": "part", "parentId": "iron-handling", "label": "Ferritin", "summary": "the warehouse: a cage holding up to ~4,500 iron atoms, non-toxic storage" },
+    {
+      "id": "erfe-arrival",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Demand signal: erythroferrone (from the marrow)",
+      "settings": [
+        { "label": "Source", "value": "erythroblasts, switched on by EPO (Mechanism 04)", "tag": "FACT" },
+        { "label": "Action", "value": "traps BMP2/6 in the liver → hepcidin falls → the valve opens", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "recycling-macrophage",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Neighbour: spleen macrophage — the recycling plant",
+      "settings": [
+        { "label": "Flow", "value": "20–25 mg of iron per day", "tag": "FACT" },
+        { "label": "Cargo", "value": "iron recovered from dead red cells (Mechanism 04's other output)", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "iron-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Iron handling in the resting hepatocyte",
+      "settings": [
+        { "label": "Hepcidin", "value": "MODERATE — valve partly open", "tag": "FACT" },
+        { "label": "Stores", "value": "steady — ferritin neither filling nor draining", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "HAMP neighbourhood OPEN — this cell is the hormone's factory", "tag": "FACT" },
+        { "label": "Plasma iron", "value": "steady — recycling matches the marrow's draw", "tag": "FACT" }
+      ],
+      "note": "This cell runs the body's iron tap while also being Mechanisms 01–03's home — the headquarters is a hepatocyte."
     }
   ],
   "edges": [
@@ -326,6 +380,14 @@
     { "id": "e-tfrc-hemoglobin", "source": "tfrc", "target": "hemoglobin", "type": "sets", "label": "iron supply sets how much can be built" },
     { "id": "e-epo-arrival-signalling", "source": "epo-arrival", "target": "epo-signalling", "type": "sets", "label": "the kidney's reading sets the rescue rate" },
     { "id": "e-erythroid-resting-signalling", "source": "erythroid-resting", "target": "epo-signalling", "type": "instance_of" },
-    { "id": "e-epo-signalling-output", "source": "epo-signalling", "target": "red-cell-output", "type": "activates", "label": "ships red cells" }
+    { "id": "e-epo-signalling-output", "source": "epo-signalling", "target": "red-cell-output", "type": "activates", "label": "ships red cells" },
+    { "id": "e-bmp-control-hepcidin", "source": "bmp-control", "target": "hepcidin", "type": "activates", "label": "writes the hormone" },
+    { "id": "e-hepcidin-ferroportin", "source": "hepcidin", "target": "ferroportin", "type": "inhibits", "label": "removes the valve" },
+    { "id": "e-ferroportin-transferrin", "source": "ferroportin", "target": "transferrin", "type": "activates", "label": "loads the trucks" },
+    { "id": "e-hepcidin-ferritin", "source": "hepcidin", "target": "ferritin", "type": "sets", "label": "blocked export fills the warehouse" },
+    { "id": "e-erfe-arrival-iron-handling", "source": "erfe-arrival", "target": "iron-handling", "type": "sets", "label": "demand opens the valve (via hepcidin ↓)" },
+    { "id": "e-recycling-macrophage-iron-handling", "source": "recycling-macrophage", "target": "iron-handling", "type": "sets", "label": "recycling sets the supply" },
+    { "id": "e-iron-resting-iron-handling", "source": "iron-resting", "target": "iron-handling", "type": "instance_of" },
+    { "id": "e-iron-handling-hif-oxygen-sensing", "source": "iron-handling", "target": "hif-oxygen-sensing", "type": "sets", "label": "iron supply sets the sensor's cofactor (Fe²⁺)" }
   ]
 }

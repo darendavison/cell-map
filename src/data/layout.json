@@ -49,5 +49,14 @@
   "bcl-xl": { "x": 1500, "y": 0, "width": 350, "height": 200 },
   "gata1": { "x": 0, "y": 500, "width": 350, "height": 200 },
   "tfrc": { "x": 500, "y": 500, "width": 350, "height": 200 },
-  "hemoglobin": { "x": 1500, "y": 500, "width": 350, "height": 200 }
+  "hemoglobin": { "x": 1500, "y": 500, "width": 350, "height": 200 },
+  "erfe-arrival": { "x": 2000, "y": 0, "width": 520, "height": 330 },
+  "recycling-macrophage": { "x": 2600, "y": 0, "width": 540, "height": 330 },
+  "iron-resting": { "x": 2000, "y": 600, "width": 520, "height": 580 },
+  "iron-handling": { "x": 2600, "y": 1100, "width": 610, "height": 1150 },
+  "bmp-control": { "x": 0, "y": 0, "width": 440, "height": 230 },
+  "hepcidin": { "x": 650, "y": 0, "width": 350, "height": 210 },
+  "ferroportin": { "x": 1250, "y": 0, "width": 350, "height": 210 },
+  "transferrin": { "x": 1850, "y": 0, "width": 350, "height": 210 },
+  "ferritin": { "x": 1250, "y": 460, "width": 350, "height": 210 }
 }
