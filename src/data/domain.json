@@ -741,6 +741,28 @@
     { "id": "hepcidin-line", "kind": "part", "parentId": "acute-phase-response", "label": "Hepcidin line (HAMP)", "summary": "the iron embargo: IL-6 drives hepcidin, locking iron from invaders and marrow" },
     { "id": "negative-proteins", "kind": "part", "parentId": "acute-phase-response", "label": "Silenced lines (ALB/TF/TTR)", "summary": "the throttled lines: albumin and transferrin fall to free capacity for emergency proteins" },
     {
+      "id": "xenobiotic-sensing",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Xenobiotic detox sensing — the three switches",
+      "summary": "The liver does not keep its drug-destroying enzymes on full blast — it tastes the chemicals arriving in the blood with three sensor proteins (AhR, PXR, CAR), and when a sensor recognises a foreign chemical it switches on the genes for the enzymes that destroy it, rebuilding detox capacity to match the load.",
+      "settings": [
+        { "label": "The three switches", "value": "AhR (TCDD, smoke) → CYP1A1/1A2; PXR (rifampicin, St John's wort) → CYP3A4; CAR (phenobarbital) → CYP2B6", "tag": "FACT" },
+        { "label": "The workhorse", "value": "CYP3A4 metabolises roughly half of all drugs on the market; its level varies up to 40-fold between people", "tag": "FACT" },
+        { "label": "The clock", "value": "induction is new protein synthesis — days to full effect (rifampicin near-maximal in ~1 week), persisting after the inducer stops; typical magnitude 2–3 fold", "tag": "FACT" },
+        { "label": "The opposite lever", "value": "grapefruit furanocoumarins destroy intestinal CYP3A4 — induction lowers drug levels, grapefruit raises them", "tag": "FACT" },
+        { "label": "The double edge", "value": "induction can bioactivate: AhR-driven CYP1A1 is required for benzo[a]pyrene to cause cancer; induced CYP1A2/CYP3A4 also make more NAPQI", "tag": "FACT" },
+        { "label": "Zoned induction", "value": "whether a pericentral hepatocyte induces more than a periportal one has not been measured zone-by-zone", "tag": "UNKNOWN" }
+      ],
+      "parts": ["ahr-switch", "pxr-switch", "car-switch", "cyp3a4-workhorse", "phase2-transporters", "induction-clock"]
+    },
+    { "id": "ahr-switch", "kind": "part", "parentId": "xenobiotic-sensing", "label": "AhR switch (AHR/ARNT)", "summary": "the smoke sensor: TCDD (up to ~30,000× more potent than 3-MC), benzo[a]pyrene → CYP1A1/1A2/1B1" },
+    { "id": "pxr-switch", "kind": "part", "parentId": "xenobiotic-sensing", "label": "PXR switch (NR1I2/RXR)", "summary": "the general alarm: rifampicin, hyperforin (Ki 27 nM) → CYP3A4, UGTs, MDR1/ABCB1" },
+    { "id": "car-switch", "kind": "part", "parentId": "xenobiotic-sensing", "label": "CAR switch (NR1I3/RXR)", "summary": "the barbiturate sensor: phenobarbital activates it indirectly → CYP2B6, UGT1A1" },
+    { "id": "cyp3a4-workhorse", "kind": "part", "parentId": "xenobiotic-sensing", "label": "CYP3A4, the workhorse", "summary": "roughly half of all drugs are its substrates; gut + liver copies sit in series for oral drugs" },
+    { "id": "phase2-transporters", "kind": "part", "parentId": "xenobiotic-sensing", "label": "Phase II + export pumps (UGT/GST/MDR1)", "summary": "the second route: conjugation and P-glycoprotein efflux, switched on by the same receptors" },
+    { "id": "induction-clock", "kind": "part", "parentId": "xenobiotic-sensing", "label": "The induction clock", "summary": "days to full effect, persists after withdrawal — slow, unlike inhibition, which is instant" },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -820,6 +842,47 @@
         { "label": "DNA shape here", "value": "acute-phase programme OPEN", "tag": "FACT" }
       ],
       "note": "In the inflamed hepatocyte the same secretory line runs a different manifest: CRP and SAA surge, fibrinogen rises, hepcidin locks iron away, and albumin falls. The CRP number in the blood is the readable trace of this board — a still-rising CRP at 48 hours means the fire is not out."
+    },
+    {
+      "id": "xenobiotic-load",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: drugs, smoke, chargrilled food, herbal remedies",
+      "settings": [
+        { "label": "Role", "value": "the chemical load the sensors taste — every drug, pollutant and plant chemical arriving in portal blood", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "rifampicin-sjw",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Trigger: rifampicin / St John's wort",
+      "settings": [
+        { "label": "Role", "value": "the strong inducers — rifampicin is the textbook PXR activator; hyperforin switches PXR on at 27 nM and collapsed cyclosporine levels in two heart-transplant patients", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "grapefruit-juice",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Opposite lever: grapefruit juice",
+      "settings": [
+        { "label": "Role", "value": "furanocoumarins destroy intestinal CYP3A4 irreversibly — the enzyme must be rebuilt; one glass can raise felodipine or cyclosporine levels for a day or more", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "xenobiotic-sensing-induced",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Xenobiotic sensing in the rifampicin-induced hepatocyte",
+      "settings": [
+        { "label": "PXR switch", "value": "ON — rifampicin bound, CYP3A4 transcription running", "tag": "FACT" },
+        { "label": "CYP3A4", "value": "UP 2–3 fold — oral midazolam bioavailability collapses; the ~400-fold AUC swing is the widest in pharmacology", "tag": "FACT" },
+        { "label": "CYP2B6", "value": "UP — CAR co-activated by rifampicin", "tag": "FACT" },
+        { "label": "Export pumps", "value": "UP — MDR1/ABCB1 efflux joins the clearance", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "CYP3A4/CYP2B6 programmes OPEN", "tag": "FACT" }
+      ],
+      "note": "In the rifampicin-induced hepatocyte the liver has rebuilt itself for a chemical it was not built for: CYP3A4 up 2–3 fold in gut and liver, export pumps up, and every co-administered CYP3A4 drug clearing faster. The cost is paid elsewhere — contraceptives fail, transplants reject, HIV drugs lose their grip. Stop the rifampicin and the extra enzyme lingers for days until it is turned over."
     }
   ],
   "edges": [
@@ -948,6 +1011,15 @@
     { "id": "e-resolution-acute-phase-response", "source": "resolution", "target": "acute-phase-response", "type": "inhibits", "label": "IL-10 and cortisol switch the response off" },
     { "id": "e-acute-phase-response-inflamed-acute-phase-response", "source": "acute-phase-response-inflamed", "target": "acute-phase-response", "type": "instance_of" },
     { "id": "e-acute-phase-response-iron-handling", "source": "acute-phase-response", "target": "iron-handling", "type": "sets", "label": "IL-6 → hepcidin locks iron away — the embargo is this board's weapon" },
-    { "id": "e-acute-phase-response-protein-secretion", "source": "acute-phase-response", "target": "protein-secretion", "type": "sets", "label": "same secretory line, different manifest — albumin falls while CRP rises" }
+    { "id": "e-acute-phase-response-protein-secretion", "source": "acute-phase-response", "target": "protein-secretion", "type": "sets", "label": "same secretory line, different manifest — albumin falls while CRP rises" },
+    { "id": "e-xenobiotic-load-xenobiotic-sensing", "source": "xenobiotic-load", "target": "xenobiotic-sensing", "type": "sets", "label": "the chemical load the sensors taste" },
+    { "id": "e-rifampicin-sjw-xenobiotic-sensing", "source": "rifampicin-sjw", "target": "xenobiotic-sensing", "type": "activates", "label": "rifampicin and hyperforin switch PXR on" },
+    { "id": "e-grapefruit-xenobiotic-sensing", "source": "grapefruit-juice", "target": "xenobiotic-sensing", "type": "inhibits", "label": "furanocoumarins destroy intestinal CYP3A4 — the opposite lever" },
+    { "id": "e-xenobiotic-sensing-induced-xenobiotic-sensing", "source": "xenobiotic-sensing-induced", "target": "xenobiotic-sensing", "type": "instance_of" },
+    { "id": "e-xenobiotic-sensing-apap-handling", "source": "xenobiotic-sensing", "target": "apap-handling", "type": "sets", "label": "induced CYP1A2/CYP3A4 also make NAPQI — induction raises the side channel" },
+    { "id": "e-wnt-beta-catenin-xenobiotic-sensing", "source": "wnt-beta-catenin", "target": "xenobiotic-sensing", "type": "sets", "label": "Wnt writes the pericentral CYP gradient the sensors inherit" },
+    { "id": "e-xenobiotic-sensing-bilirubin-handling", "source": "xenobiotic-sensing", "target": "bilirubin-handling", "type": "sets", "label": "PXR/CAR induce UGT1A1 — phenobarbital treats Crigler–Najjar II" },
+    { "id": "e-xenobiotic-sensing-heme-synthesis", "source": "xenobiotic-sensing", "target": "heme-synthesis", "type": "sets", "label": "every new CYP needs a heme — induction spends the heme budget" },
+    { "id": "e-xenobiotic-sensing-bile-acid-handling", "source": "xenobiotic-sensing", "target": "bile-acid-handling", "type": "sets", "label": "CYP3A4 hydroxylates toxic bile acids — the detox backstop" }
   ]
 }

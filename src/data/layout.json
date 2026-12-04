@@ -143,5 +143,16 @@
   "saa-line": { "x": 1024, "y": 0, "width": 340, "height": 210 },
   "fibrinogen-line": { "x": 1536, "y": 0, "width": 340, "height": 210 },
   "hepcidin-line": { "x": 2048, "y": 0, "width": 340, "height": 210 },
-  "negative-proteins": { "x": 2560, "y": 0, "width": 340, "height": 210 }
+  "negative-proteins": { "x": 2560, "y": 0, "width": 340, "height": 210 },
+  "xenobiotic-sensing": { "x": 700, "y": 11000, "width": 650, "height": 950 },
+  "xenobiotic-sensing-induced": { "x": 0, "y": 11000, "width": 600, "height": 460 },
+  "xenobiotic-load": { "x": 1450, "y": 11000, "width": 540, "height": 260 },
+  "rifampicin-sjw": { "x": 1450, "y": 11310, "width": 540, "height": 260 },
+  "grapefruit-juice": { "x": 1450, "y": 11620, "width": 540, "height": 260 },
+  "ahr-switch": { "x": 0, "y": 0, "width": 340, "height": 210 },
+  "pxr-switch": { "x": 512, "y": 0, "width": 340, "height": 210 },
+  "car-switch": { "x": 1024, "y": 0, "width": 340, "height": 210 },
+  "cyp3a4-workhorse": { "x": 1536, "y": 0, "width": 340, "height": 210 },
+  "phase2-transporters": { "x": 2048, "y": 0, "width": 340, "height": 210 },
+  "induction-clock": { "x": 2560, "y": 0, "width": 340, "height": 210 }
 }
