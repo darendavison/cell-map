@@ -132,5 +132,16 @@
   "copii-golgi": { "x": 1024, "y": 0, "width": 340, "height": 210 },
   "albumin-line": { "x": 1536, "y": 0, "width": 340, "height": 210 },
   "clotting-line": { "x": 2048, "y": 0, "width": 340, "height": 210 },
-  "complement-line": { "x": 2560, "y": 0, "width": 340, "height": 210 }
+  "complement-line": { "x": 2560, "y": 0, "width": 340, "height": 210 },
+  "acute-phase-response": { "x": 700, "y": 9900, "width": 650, "height": 950 },
+  "acute-phase-response-inflamed": { "x": 0, "y": 9900, "width": 600, "height": 460 },
+  "il6-alarm": { "x": 1450, "y": 9900, "width": 540, "height": 260 },
+  "infection-injury": { "x": 1450, "y": 10210, "width": 540, "height": 260 },
+  "resolution": { "x": 1450, "y": 10520, "width": 540, "height": 260 },
+  "il6-stat3-receiver": { "x": 0, "y": 0, "width": 340, "height": 210 },
+  "crp-line": { "x": 512, "y": 0, "width": 340, "height": 210 },
+  "saa-line": { "x": 1024, "y": 0, "width": 340, "height": 210 },
+  "fibrinogen-line": { "x": 1536, "y": 0, "width": 340, "height": 210 },
+  "hepcidin-line": { "x": 2048, "y": 0, "width": 340, "height": 210 },
+  "negative-proteins": { "x": 2560, "y": 0, "width": 340, "height": 210 }
 }

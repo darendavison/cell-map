@@ -719,6 +719,28 @@
     { "id": "clotting-line", "kind": "part", "parentId": "protein-secretion", "label": "Clotting line (F2/F7/F9/F10/GGCX)", "summary": "the cascade's cargo: vitamin K–dependent factors stamped by GGCX; factor VII falls first" },
     { "id": "complement-line", "kind": "part", "parentId": "protein-secretion", "label": "Complement line (C3/C4)", "summary": "the immune cargo: most complement made here; C3 is the hub" },
     {
+      "id": "acute-phase-response",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Acute-phase response — the emergency broadcast",
+      "summary": "When infection or injury fires cytokines into the blood, the hepatocyte switches the same secretory line to emergency output — CRP, serum amyloid A, fibrinogen and hepcidin surge while albumin and transferrin fall, turning the liver into the body's loudest alarm bell.",
+      "settings": [
+        { "label": "The master switch", "value": "IL-6 → gp130 → JAK → STAT3 turns on CRP, SAA, fibrinogen and hepcidin", "tag": "FACT" },
+        { "label": "CRP kinetics", "value": "synthesis begins ~6 h, peaks ~48 h, half-life ~19 h and constant — the level tracks synthesis rate alone", "tag": "FACT" },
+        { "label": "The widest range", "value": "SAA ~1 → >1000 µg/mL; CRP up to 1000-fold; fibrinogen 2–4×", "tag": "FACT" },
+        { "label": "The iron embargo", "value": "IL-6 → hepcidin locks iron away — starves invading bacteria, starves the marrow too", "tag": "FACT" },
+        { "label": "The silenced lines", "value": "albumin and transferrin fall ≥25% — low albumin can mean inflammation, not just a failing factory", "tag": "FACT" },
+        { "label": "Zonation of acute-phase production", "value": "whether periportal and pericentral hepatocytes contribute equally is not pinned down", "tag": "UNKNOWN" }
+      ],
+      "parts": ["il6-stat3-receiver", "crp-line", "saa-line", "fibrinogen-line", "hepcidin-line", "negative-proteins"]
+    },
+    { "id": "il6-stat3-receiver", "kind": "part", "parentId": "acute-phase-response", "label": "IL-6 receiver (IL6R/gp130/JAK/STAT3)", "summary": "the switch: IL-6 binds gp130, JAK phosphorylates STAT3, which turns on the emergency genes" },
+    { "id": "crp-line", "kind": "part", "parentId": "acute-phase-response", "label": "CRP line (CRP)", "summary": "the alarm bell: <10 mg/L to 1000-fold, rise ~6 h, peak ~48 h, half-life ~19 h" },
+    { "id": "saa-line", "kind": "part", "parentId": "acute-phase-response", "label": "SAA line (SAA1/SAA2)", "summary": "the widest range: ~1 to >1000 µg/mL; chronic high deposits as AA amyloid" },
+    { "id": "fibrinogen-line", "kind": "part", "parentId": "acute-phase-response", "label": "Fibrinogen line (FGA/FGB/FGG)", "summary": "clotting readiness: 2–4 g/L rising 2–4× — inflammation raises clotting risk" },
+    { "id": "hepcidin-line", "kind": "part", "parentId": "acute-phase-response", "label": "Hepcidin line (HAMP)", "summary": "the iron embargo: IL-6 drives hepcidin, locking iron from invaders and marrow" },
+    { "id": "negative-proteins", "kind": "part", "parentId": "acute-phase-response", "label": "Silenced lines (ALB/TF/TTR)", "summary": "the throttled lines: albumin and transferrin fall to free capacity for emergency proteins" },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -757,6 +779,47 @@
         { "label": "Unfolded-protein response", "value": "QUIET — folding keeping pace with the line", "tag": "FACT" }
       ],
       "note": "In the fed hepatocyte the dock runs at full pace: albumin, clotting factors and complement ship as they are made. In liver failure the factory shrinks — factor VII falls first and the INR is the first number to move."
+    },
+    {
+      "id": "il6-alarm",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: IL-6 alarm from the site of trouble",
+      "settings": [
+        { "label": "Role", "value": "macrophages at the injury release IL-6 within minutes (half-life ~1 h); Kupffer cells add a local signal inside the liver", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "infection-injury",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Trigger: infection, injury, surgery, burns",
+      "settings": [
+        { "label": "Role", "value": "the conditions that fire the response — the same alarm also runs at low level in chronic inflammation", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "resolution",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Off-switch: IL-10 and cortisol",
+      "settings": [
+        { "label": "Role", "value": "resolution 3–7 days after the trigger is removed; CRP then falls with its 19-hour half-life", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "acute-phase-response-inflamed",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Acute-phase response in the inflamed hepatocyte",
+      "settings": [
+        { "label": "IL-6 receiver", "value": "ON — STAT3 turning on the emergency genes", "tag": "FACT" },
+        { "label": "CRP", "value": "ON — rising, doubling roughly every 8 h toward its ~48 h peak", "tag": "FACT" },
+        { "label": "Albumin", "value": "TURNED DOWN — the flagship line throttled to free capacity", "tag": "FACT" },
+        { "label": "Hepcidin", "value": "ON — the iron embargo is active", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "acute-phase programme OPEN", "tag": "FACT" }
+      ],
+      "note": "In the inflamed hepatocyte the same secretory line runs a different manifest: CRP and SAA surge, fibrinogen rises, hepcidin locks iron away, and albumin falls. The CRP number in the blood is the readable trace of this board — a still-rising CRP at 48 hours means the fire is not out."
     }
   ],
   "edges": [
@@ -879,6 +942,12 @@
     { "id": "e-plasma-demand-protein-secretion", "source": "plasma-demand", "target": "protein-secretion", "type": "sets", "label": "plasma demand sets the factory's output" },
     { "id": "e-protein-secretion-resting-protein-secretion", "source": "protein-secretion-resting", "target": "protein-secretion", "type": "instance_of" },
     { "id": "e-protein-secretion-bilirubin-handling", "source": "protein-secretion", "target": "bilirubin-handling", "type": "sets", "label": "albumin carries unconjugated bilirubin to the liver" },
-    { "id": "e-protein-secretion-lipid-handling", "source": "protein-secretion", "target": "lipid-handling", "type": "sets", "label": "APOB100 is built on this line — VLDL ships from this dock" }
+    { "id": "e-protein-secretion-lipid-handling", "source": "protein-secretion", "target": "lipid-handling", "type": "sets", "label": "APOB100 is built on this line — VLDL ships from this dock" },
+    { "id": "e-il6-alarm-acute-phase-response", "source": "il6-alarm", "target": "acute-phase-response", "type": "sets", "label": "IL-6 from the damage site flips the switch" },
+    { "id": "e-infection-injury-acute-phase-response", "source": "infection-injury", "target": "acute-phase-response", "type": "sets", "label": "infection, injury or surgery fires the alarm" },
+    { "id": "e-resolution-acute-phase-response", "source": "resolution", "target": "acute-phase-response", "type": "inhibits", "label": "IL-10 and cortisol switch the response off" },
+    { "id": "e-acute-phase-response-inflamed-acute-phase-response", "source": "acute-phase-response-inflamed", "target": "acute-phase-response", "type": "instance_of" },
+    { "id": "e-acute-phase-response-iron-handling", "source": "acute-phase-response", "target": "iron-handling", "type": "sets", "label": "IL-6 → hepcidin locks iron away — the embargo is this board's weapon" },
+    { "id": "e-acute-phase-response-protein-secretion", "source": "acute-phase-response", "target": "protein-secretion", "type": "sets", "label": "same secretory line, different manifest — albumin falls while CRP rises" }
   ]
 }
