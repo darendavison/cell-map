@@ -68,5 +68,15 @@
   "oatp-reuptake": { "x": 1600, "y": 450, "width": 350, "height": 210 },
   "red-cell-death": { "x": 3400, "y": 0, "width": 500, "height": 260 },
   "gut-finish": { "x": 4000, "y": 0, "width": 500, "height": 260 },
-  "bilirubin-resting": { "x": 3400, "y": 450, "width": 500, "height": 460 }
+  "bilirubin-resting": { "x": 3400, "y": 450, "width": 500, "height": 460 },
+  "iron-delivery": { "x": 0, "y": 2950, "width": 540, "height": 260 },
+  "marrow-demand": { "x": 600, "y": 2950, "width": 560, "height": 280 },
+  "heme-resting": { "x": 0, "y": 3300, "width": 600, "height": 460 },
+  "heme-synthesis": { "x": 700, "y": 3300, "width": 650, "height": 950 },
+  "alas": { "x": 0, "y": 0, "width": 340, "height": 210 },
+  "alad": { "x": 500, "y": 0, "width": 340, "height": 210 },
+  "hmbs": { "x": 1000, "y": 0, "width": 340, "height": 210 },
+  "uros-urod": { "x": 1500, "y": 0, "width": 380, "height": 210 },
+  "cpox-ppox": { "x": 2030, "y": 0, "width": 380, "height": 210 },
+  "fech": { "x": 2560, "y": 0, "width": 340, "height": 210 }
 }

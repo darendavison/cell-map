@@ -390,6 +390,60 @@
         { "label": "Hopping", "value": "idle — MRP2 keeps up, the escape hatch is shut", "tag": "FACT" }
       ],
       "note": "Loop 2 closes here: Mechanism 04's red cells die, Mechanism 05 takes their iron, this conveyor takes their pigment. One corpse, two cargoes, both delivered."
+    },
+    {
+      "id": "heme-synthesis",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Heme synthesis — the assembly line with two gated inputs",
+      "summary": "Eight enzymes, two compartments. The line starts and ends in the mitochondrion, takes its final ingredient — iron — from Mechanism 05's river, and builds the molecule haemoglobin and every CYP enzyme need to work.",
+      "settings": [
+        { "label": "The line", "value": "8 enzymes: step 1 and steps 6–8 in the mitochondrion, steps 2–5 in the cytosol", "tag": "FACT" },
+        { "label": "Rate-limiting step", "value": "ALAS, needs vitamin B6 (PLP)", "tag": "FACT" },
+        { "label": "Per heme", "value": "8 glycine + 8 succinyl-CoA + 1 Fe²⁺", "tag": "FACT" },
+        { "label": "Where it's made", "value": "~75–85% in the marrow, most of the rest in the liver for CYPs", "tag": "FACT" },
+        { "label": "Iron failure receipt", "value": "iron short → ferrochelatase inserts zinc → zinc protoporphyrin rises", "tag": "FACT" },
+        { "label": "Per-cell heme synthesis rate by zone", "value": "not directly measured", "tag": "UNKNOWN" }
+      ],
+      "parts": ["alas", "alad", "hmbs", "uros-urod", "cpox-ppox", "fech"]
+    },
+    { "id": "alas", "kind": "part", "parentId": "heme-synthesis", "label": "ALA synthase (ALAS1 / ALAS2)", "summary": "the gate: joins glycine to succinyl-CoA; the liver isoform is throttled by heme, the marrow isoform is iron-gated at translation" },
+    { "id": "alad", "kind": "part", "parentId": "heme-synthesis", "label": "ALA dehydratase (ALAD)", "summary": "2 ALA → porphobilinogen; a zinc enzyme — lead's first target" },
+    { "id": "hmbs", "kind": "part", "parentId": "heme-synthesis", "label": "PBG deaminase (HMBS)", "summary": "4 PBG → the four-ring chain; the acute intermittent porphyria enzyme" },
+    { "id": "uros-urod", "kind": "part", "parentId": "heme-synthesis", "label": "UROS + UROD", "summary": "closes the ring, trims it down to coproporphyrinogen III; UROD is the porphyria cutanea tarda enzyme" },
+    { "id": "cpox-ppox", "kind": "part", "parentId": "heme-synthesis", "label": "CPOX + PPOX", "summary": "back in the mitochondrion: the empty ring is finished as protoporphyrin IX" },
+    { "id": "fech", "kind": "part", "parentId": "heme-synthesis", "label": "Ferrochelatase (FECH)", "summary": "inserts Fe²⁺ — or zinc, when iron fails — into the ring. The erythropoietic protoporphyria enzyme" },
+    {
+      "id": "iron-delivery",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Neighbour: mitoferrin — the last mile of the iron river",
+      "settings": [
+        { "label": "Cargo", "value": "Fe²⁺ carried into the mitochondrion for ferrochelatase", "tag": "FACT" },
+        { "label": "Source", "value": "Mechanism 05's transferrin river, via the macrophage and gut", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "marrow-demand",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Customer: the erythroid precursor — haemoglobin",
+      "settings": [
+        { "label": "Match", "value": "heme + globin in 1:1 lockstep; excess free heme is toxic", "tag": "FACT" },
+        { "label": "Gate", "value": "the marrow runs the same eight steps with ALAS2, switched on by GATA1 (Mechanism 04)", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "heme-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Heme synthesis in the resting hepatocyte",
+      "settings": [
+        { "label": "ALAS1", "value": "THROTTLED — heme plentiful, product feedback on", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "ALAS1 neighbourhood OPEN — housekeeping heme for the CYPs", "tag": "FACT" },
+        { "label": "CYP supply", "value": "steady — the detox enzymes stay heme-loaded", "tag": "FACT" }
+      ],
+      "note": "This cell's heme line feeds its own detox enzymes. The marrow's line, the same eight steps with ALAS2 instead, feeds haemoglobin."
     }
   ],
   "edges": [
@@ -449,6 +503,15 @@
     { "id": "e-oatp-reuptake-mrp2", "source": "oatp-reuptake", "target": "mrp2", "type": "activates", "label": "hands it to the pump again" },
     { "id": "e-red-cell-death-bilirubin-handling", "source": "red-cell-death", "target": "bilirubin-handling", "type": "sets", "label": "production sets the conveyor's load" },
     { "id": "e-gut-finish-bilirubin-handling", "source": "gut-finish", "target": "bilirubin-handling", "type": "sets", "label": "the finish line" },
-    { "id": "e-bilirubin-resting-bilirubin-handling", "source": "bilirubin-resting", "target": "bilirubin-handling", "type": "instance_of" }
+    { "id": "e-bilirubin-resting-bilirubin-handling", "source": "bilirubin-resting", "target": "bilirubin-handling", "type": "instance_of" },
+    { "id": "e-alas-alad", "source": "alas", "target": "alad", "type": "activates", "label": "opens the line" },
+    { "id": "e-alad-hmbs", "source": "alad", "target": "hmbs", "type": "activates", "label": "builds the ring" },
+    { "id": "e-hmbs-uros-urod", "source": "hmbs", "target": "uros-urod", "type": "activates", "label": "closes and trims the ring" },
+    { "id": "e-uros-urod-cpox-ppox", "source": "uros-urod", "target": "cpox-ppox", "type": "activates", "label": "returns to the mitochondrion" },
+    { "id": "e-cpox-ppox-fech", "source": "cpox-ppox", "target": "fech", "type": "activates", "label": "delivers the empty ring" },
+    { "id": "e-iron-delivery-heme-synthesis", "source": "iron-delivery", "target": "heme-synthesis", "type": "sets", "label": "iron sets the final step" },
+    { "id": "e-marrow-demand-heme-synthesis", "source": "marrow-demand", "target": "heme-synthesis", "type": "sets", "label": "the marrow's demand sets the line's pace" },
+    { "id": "e-heme-resting-heme-synthesis", "source": "heme-resting", "target": "heme-synthesis", "type": "instance_of" },
+    { "id": "e-heme-synthesis-apap-handling", "source": "heme-synthesis", "target": "apap-handling", "type": "sets", "label": "heme feeds the CYP detox enzymes" }
   ]
 }
