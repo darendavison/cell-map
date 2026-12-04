@@ -632,6 +632,70 @@
       ],
       "note": "After a meal the battery charges and the rebuild sleeps. In fasting the order reverses: phosphorylase first, then gluconeogenesis once glycogen runs out."
     }
+,
+    {
+      "id": "lipid-handling",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Lipid handling — the refinery and the shipping dock",
+      "summary": "The liver is the body's fat refinery: it turns surplus sugar into fat, burns fat for fuel when food is scarce, packages fat into VLDL particles to ship it to the tissues, makes cholesterol and decides what to do with it, and in fasting turns fat into ketone bodies that keep the brain running.",
+      "settings": [
+        { "label": "The refinery", "value": "surplus sugar → fat; fat → fuel, shipped fat, or ketones", "tag": "FACT" },
+        { "label": "The traffic cop", "value": "malonyl-CoA — while fat is made, CPT1 is locked and burning stops", "tag": "FACT" },
+        { "label": "The ship", "value": "VLDL — one APOB100 per particle, the liver's only way to export fat", "tag": "FACT" },
+        { "label": "The cholesterol exit", "value": "bile acids are the body's only cholesterol exit (Mechanism 08)", "tag": "FACT" },
+        { "label": "The fasting fuel", "value": "ketones — 50–70% of the brain's energy in prolonged fasting", "tag": "FACT" },
+        { "label": "Zonation", "value": "fat-making in zone 3, fat-burning in zone 1", "tag": "FACT" },
+        { "label": "De novo lipogenesis vs adipose vs dietary share of a fatty liver", "value": "estimated from tracer studies, not measured directly", "tag": "UNKNOWN" }
+      ],
+      "parts": ["fatty-acid-synthesis", "fatty-acid-oxidation", "triglyceride-store", "vldl-export", "cholesterol-handling", "ketone-bodies"]
+    },
+    { "id": "fatty-acid-synthesis", "kind": "part", "parentId": "lipid-handling", "label": "Fatty-acid synthesis (ACC/FASN)", "summary": "the build: surplus acetyl-CoA → palmitate; ACC is rate-limiting; 8 acetyl-CoA, 7 ATP, 14 NADPH per palmitate" },
+    { "id": "fatty-acid-oxidation", "kind": "part", "parentId": "lipid-handling", "label": "Fatty-acid oxidation (CPT1/PPARα)", "summary": "the burn: CPT1 is the gate into mitochondria; PPARα switches it on in fasting" },
+    { "id": "triglyceride-store", "kind": "part", "parentId": "lipid-handling", "label": "Triglyceride store (lipid droplets)", "summary": "the warehouse: triglyceride in droplets; steatosis is when it overflows" },
+    { "id": "vldl-export", "kind": "part", "parentId": "lipid-handling", "label": "VLDL export (MTTP/APOB)", "summary": "the shipping dock: MTTP loads triglyceride onto APOB100 — one molecule per particle" },
+    { "id": "cholesterol-handling", "kind": "part", "parentId": "lipid-handling", "label": "Cholesterol handling (HMGCR/SREBP2/LDLR)", "summary": "make it (HMGCR, rate-limiting), sense it (SREBP-2), take it back in (LDLR); PCSK9 brakes the intake" },
+    { "id": "ketone-bodies", "kind": "part", "parentId": "lipid-handling", "label": "Ketone bodies (HMGCS2)", "summary": "the fasting fuel: HMGCS2 is rate-limiting; the liver makes ketones but can't use them — no SCOT" },
+    {
+      "id": "adipose-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: fatty acids from adipose tissue",
+      "settings": [
+        { "label": "Role", "value": "in fasting, hormone-sensitive lipase releases fatty acids that flood the liver; the glycerol freed feeds gluconeogenesis", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "insulin-signal",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Switch: insulin vs glucagon",
+      "settings": [
+        { "label": "Role", "value": "insulin after a meal says make fat; glucagon in fasting says burn fat and make ketones", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "tissue-customers",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Customers: muscle, heart, brain",
+      "settings": [
+        { "label": "Role", "value": "VLDL triglyceride feeds muscle and heart; ketones feed the brain — 50–70% of its energy in prolonged fasting", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "lipid-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Lipid handling in the fed hepatocyte",
+      "settings": [
+        { "label": "Fatty-acid synthesis", "value": "ON — the meal's surplus is being packed into fat", "tag": "FACT" },
+        { "label": "Fatty-acid oxidation", "value": "OFF — malonyl-CoA has locked CPT1", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "lipogenic programme OPEN in zone 3", "tag": "FACT" },
+        { "label": "Ketone bodies", "value": "OFF — insulin has the fasting fuel switched off", "tag": "FACT" }
+      ],
+      "note": "After a meal the refinery runs and the furnace sleeps. In fasting the order reverses: adipose fat floods in, oxidation opens, and ketones ship out to the brain."
+    }
   ],
   "edges": [
     { "id": "e-wnt-frizzled", "source": "wnt-ligands", "target": "frizzled-lrp", "type": "activates", "label": "caught by" },
@@ -731,6 +795,17 @@
     { "id": "e-muscle-supply-glucose-glycogen", "source": "muscle-supply", "target": "glucose-glycogen", "type": "sets", "label": "lactate + alanine set the rebuild's input" },
     { "id": "e-brain-customer-glucose-glycogen", "source": "brain-customer", "target": "glucose-glycogen", "type": "sets", "label": "the brain's ~120 g/day sets the demand" },
     { "id": "e-glucose-resting-glucose-glycogen", "source": "glucose-resting", "target": "glucose-glycogen", "type": "instance_of" },
-    { "id": "e-urea-cycle-glucose-glycogen", "source": "urea-cycle", "target": "glucose-glycogen", "type": "sets", "label": "the urea cycle's fumarate feeds the rebuild" }
+    { "id": "e-urea-cycle-glucose-glycogen", "source": "urea-cycle", "target": "glucose-glycogen", "type": "sets", "label": "the urea cycle's fumarate feeds the rebuild" },
+    { "id": "e-fatty-acid-synthesis-triglyceride-store", "source": "fatty-acid-synthesis", "target": "triglyceride-store", "type": "activates", "label": "new fat is packed into droplets" },
+    { "id": "e-triglyceride-store-vldl-export", "source": "triglyceride-store", "target": "vldl-export", "type": "activates", "label": "stored fat is loaded onto APOB100" },
+    { "id": "e-cholesterol-handling-vldl-export", "source": "cholesterol-handling", "target": "vldl-export", "type": "activates", "label": "cholesterol joins the package" },
+    { "id": "e-fatty-acid-oxidation-ketone-bodies", "source": "fatty-acid-oxidation", "target": "ketone-bodies", "type": "activates", "label": "surplus acetyl-CoA becomes ketones" },
+    { "id": "e-fatty-acid-synthesis-fatty-acid-oxidation", "source": "fatty-acid-synthesis", "target": "fatty-acid-oxidation", "type": "inhibits", "label": "malonyl-CoA locks the furnace door" },
+    { "id": "e-adipose-supply-lipid-handling", "source": "adipose-supply", "target": "lipid-handling", "type": "sets", "label": "fasting fat sets the furnace's input" },
+    { "id": "e-insulin-signal-lipid-handling", "source": "insulin-signal", "target": "lipid-handling", "type": "sets", "label": "the hormones set make vs burn" },
+    { "id": "e-tissue-customers-lipid-handling", "source": "tissue-customers", "target": "lipid-handling", "type": "sets", "label": "the tissues' demand sets the shipping" },
+    { "id": "e-lipid-resting-lipid-handling", "source": "lipid-resting", "target": "lipid-handling", "type": "instance_of" },
+    { "id": "e-lipid-handling-bile-acid-handling", "source": "lipid-handling", "target": "bile-acid-handling", "type": "sets", "label": "cholesterol feeds bile-acid synthesis" },
+    { "id": "e-lipid-handling-glucose-glycogen", "source": "lipid-handling", "target": "glucose-glycogen", "type": "sets", "label": "glycerol feeds gluconeogenesis" }
   ]
 }
