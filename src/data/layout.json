@@ -99,5 +99,16 @@
   "otc": { "x": 512, "y": 0, "width": 340, "height": 210 },
   "ass1": { "x": 1024, "y": 0, "width": 340, "height": 210 },
   "asl": { "x": 1536, "y": 0, "width": 340, "height": 210 },
-  "arg1": { "x": 2048, "y": 0, "width": 340, "height": 210 }
+  "arg1": { "x": 2048, "y": 0, "width": 340, "height": 210 },
+  "glucose-resting": { "x": 0, "y": 6600, "width": 600, "height": 460 },
+  "glucose-glycogen": { "x": 700, "y": 6600, "width": 650, "height": 950 },
+  "hormone-switch": { "x": 1450, "y": 6600, "width": 540, "height": 260 },
+  "muscle-supply": { "x": 1450, "y": 6910, "width": 540, "height": 260 },
+  "brain-customer": { "x": 1450, "y": 7220, "width": 540, "height": 260 },
+  "glucokinase": { "x": 0, "y": 0, "width": 340, "height": 210 },
+  "glycogen-synthase": { "x": 512, "y": 0, "width": 340, "height": 210 },
+  "glycogen-phosphorylase": { "x": 1024, "y": 0, "width": 340, "height": 210 },
+  "glucose-6-phosphatase": { "x": 1536, "y": 0, "width": 340, "height": 210 },
+  "gluconeogenesis": { "x": 2048, "y": 0, "width": 340, "height": 210 },
+  "glut2": { "x": 2560, "y": 0, "width": 340, "height": 210 }
 }

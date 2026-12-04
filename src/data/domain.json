@@ -569,6 +569,69 @@
       ],
       "note": "Between meals the furnace idles at replacement rate. After a protein meal, ammonia and arginine both rise, and the cycle runs harder."
     }
+,
+    {
+      "id": "glucose-glycogen",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Glucose & glycogen — the battery and the switchboard",
+      "summary": "The liver keeps blood sugar steady: after a meal it traps glucose and packs it into glycogen, and between meals it unpacks glycogen (and, when that runs out, makes new glucose from scratch) and releases it to the blood.",
+      "settings": [
+        { "label": "The battery", "value": "liver glycogen ~100 g, lasts 12–24 h of fasting", "tag": "FACT" },
+        { "label": "The hub", "value": "glucose-6-phosphate — storage, release and rebuilding all pass through it", "tag": "FACT" },
+        { "label": "The switch", "value": "insulin says store, glucagon says release", "tag": "FACT" },
+        { "label": "The liver-only door", "value": "glucose-6-phosphatase — muscle has none, so muscle glycogen is private", "tag": "FACT" },
+        { "label": "Zonation", "value": "glucose-making in zone 1, glucose-burning in zone 3", "tag": "FACT" },
+        { "label": "Glycogen vs gluconeogenesis split by hour", "value": "estimated, not measured directly in humans", "tag": "UNKNOWN" }
+      ],
+      "parts": ["glucokinase", "glycogen-synthase", "glycogen-phosphorylase", "glucose-6-phosphatase", "gluconeogenesis", "glut2"]
+    },
+    { "id": "glucokinase", "kind": "part", "parentId": "glucose-glycogen", "label": "Glucokinase (GCK)", "summary": "the glucose sensor: traps glucose as G6P, runs hard only when blood sugar is high, not inhibited by its product" },
+    { "id": "glycogen-synthase", "kind": "part", "parentId": "glucose-glycogen", "label": "Glycogen synthase (GYS2)", "summary": "packs UDP-glucose into glycogen; switched ON by insulin, OFF by glucagon" },
+    { "id": "glycogen-phosphorylase", "kind": "part", "parentId": "glucose-glycogen", "label": "Glycogen phosphorylase (PYGL)", "summary": "rate-limiting for release: glycogen → glucose-1-phosphate; ON by glucagon/adrenaline, OFF by insulin" },
+    { "id": "glucose-6-phosphatase", "kind": "part", "parentId": "glucose-glycogen", "label": "Glucose-6-phosphatase (G6PC)", "summary": "G6P → free glucose; the liver-only exit — its loss is von Gierke disease" },
+    { "id": "gluconeogenesis", "kind": "part", "parentId": "glucose-glycogen", "label": "Gluconeogenesis (PEPCK)", "summary": "the rebuild: lactate, glycerol and amino acids → new glucose when glycogen runs out; ~6 ATP per glucose" },
+    { "id": "glut2", "kind": "part", "parentId": "glucose-glycogen", "label": "GLUT2", "summary": "the bidirectional door: glucose flows in after a meal, out during fasting" },
+    {
+      "id": "hormone-switch",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Switch: insulin vs glucagon",
+      "settings": [
+        { "label": "Role", "value": "insulin after a meal says store; glucagon in fasting says release, then rebuild", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "muscle-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: lactate + alanine from muscle",
+      "settings": [
+        { "label": "Role", "value": "the Cori cycle and glucose–alanine cycle feed gluconeogenesis", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "brain-customer",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Customer: the brain — ~120 g glucose a day",
+      "settings": [
+        { "label": "Role", "value": "blood sugar defended at ~70–100 mg/dL; the liver is the only organ that both stores and releases glucose", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "glucose-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Glucose handling in the fed hepatocyte",
+      "settings": [
+        { "label": "Glucokinase", "value": "ON — trapping the meal's glucose", "tag": "FACT" },
+        { "label": "Glycogen synthase", "value": "ON — the battery is charging", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "glucose-making programme OPEN in zone 1, glucose-burning OPEN in zone 3", "tag": "FACT" },
+        { "label": "Gluconeogenesis", "value": "OFF — insulin has it switched off", "tag": "FACT" }
+      ],
+      "note": "After a meal the battery charges and the rebuild sleeps. In fasting the order reverses: phosphorylase first, then gluconeogenesis once glycogen runs out."
+    }
   ],
   "edges": [
     { "id": "e-wnt-frizzled", "source": "wnt-ligands", "target": "frizzled-lrp", "type": "activates", "label": "caught by" },
@@ -658,6 +721,16 @@
     { "id": "e-ammonia-supply-urea-cycle", "source": "ammonia-supply", "target": "urea-cycle", "type": "sets", "label": "ammonia sets the input" },
     { "id": "e-glutamine-net-urea-cycle", "source": "glutamine-net", "target": "urea-cycle", "type": "sets", "label": "the net sets the furnace's escape limit" },
     { "id": "e-kidneys-urea-cycle", "source": "kidneys", "target": "urea-cycle", "type": "sets", "label": "the kidneys set the exit" },
-    { "id": "e-urea-resting-urea-cycle", "source": "urea-resting", "target": "urea-cycle", "type": "instance_of" }
+    { "id": "e-urea-resting-urea-cycle", "source": "urea-resting", "target": "urea-cycle", "type": "instance_of" },
+    { "id": "e-glucokinase-glycogen-synthase", "source": "glucokinase", "target": "glycogen-synthase", "type": "activates", "label": "trapped glucose is packed away" },
+    { "id": "e-glycogen-synthase-glycogen-phosphorylase", "source": "glycogen-synthase", "target": "glycogen-phosphorylase", "type": "activates", "label": "the same store is unpacked in fasting" },
+    { "id": "e-glycogen-phosphorylase-glucose-6-phosphatase", "source": "glycogen-phosphorylase", "target": "glucose-6-phosphatase", "type": "activates", "label": "G6P reaches the liver-only exit" },
+    { "id": "e-gluconeogenesis-glucose-6-phosphatase", "source": "gluconeogenesis", "target": "glucose-6-phosphatase", "type": "activates", "label": "rebuilt glucose leaves through the same exit" },
+    { "id": "e-glucose-6-phosphatase-glut2", "source": "glucose-6-phosphatase", "target": "glut2", "type": "activates", "label": "free glucose leaves through the door" },
+    { "id": "e-hormone-switch-glucose-glycogen", "source": "hormone-switch", "target": "glucose-glycogen", "type": "sets", "label": "the hormones set store vs release" },
+    { "id": "e-muscle-supply-glucose-glycogen", "source": "muscle-supply", "target": "glucose-glycogen", "type": "sets", "label": "lactate + alanine set the rebuild's input" },
+    { "id": "e-brain-customer-glucose-glycogen", "source": "brain-customer", "target": "glucose-glycogen", "type": "sets", "label": "the brain's ~120 g/day sets the demand" },
+    { "id": "e-glucose-resting-glucose-glycogen", "source": "glucose-resting", "target": "glucose-glycogen", "type": "instance_of" },
+    { "id": "e-urea-cycle-glucose-glycogen", "source": "urea-cycle", "target": "glucose-glycogen", "type": "sets", "label": "the urea cycle's fumarate feeds the rebuild" }
   ]
 }
