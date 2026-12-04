@@ -89,5 +89,15 @@
   "conjugation-baat": { "x": 1024, "y": 0, "width": 340, "height": 210 },
   "bsep-export": { "x": 1536, "y": 0, "width": 340, "height": 210 },
   "ileal-return": { "x": 2048, "y": 0, "width": 340, "height": 210 },
-  "fxr-throttle": { "x": 2560, "y": 0, "width": 340, "height": 210 }
+  "fxr-throttle": { "x": 2560, "y": 0, "width": 340, "height": 210 },
+  "urea-resting": { "x": 0, "y": 5500, "width": 600, "height": 460 },
+  "urea-cycle": { "x": 700, "y": 5500, "width": 650, "height": 950 },
+  "ammonia-supply": { "x": 1450, "y": 5500, "width": 540, "height": 260 },
+  "glutamine-net": { "x": 1450, "y": 5810, "width": 540, "height": 260 },
+  "kidneys": { "x": 1450, "y": 6120, "width": 540, "height": 260 },
+  "cps1": { "x": 0, "y": 0, "width": 340, "height": 210 },
+  "otc": { "x": 512, "y": 0, "width": 340, "height": 210 },
+  "ass1": { "x": 1024, "y": 0, "width": 340, "height": 210 },
+  "asl": { "x": 1536, "y": 0, "width": 340, "height": 210 },
+  "arg1": { "x": 2048, "y": 0, "width": 340, "height": 210 }
 }

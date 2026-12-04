@@ -508,6 +508,67 @@
       ],
       "note": "Between meals the loop idles at replacement rate. After a meal the gallbladder empties, the pool cycles, and the returning acids re-apply the brake."
     }
+,
+    {
+      "id": "urea-cycle",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "The urea cycle — ammonia's one-way exit",
+      "summary": "The liver's way of getting rid of toxic ammonia: two waste nitrogens, one from free ammonia and one from aspartate, are locked into urea, a harmless molecule the kidneys throw away.",
+      "settings": [
+        { "label": "The cycle", "value": "5 enzymes: steps 1–2 mitochondrial, steps 3–5 cytosolic", "tag": "FACT" },
+        { "label": "Per urea", "value": "2 nitrogens + 1 carbon, 4 high-energy phosphate bonds", "tag": "FACT" },
+        { "label": "Daily output", "value": "10–30 g urea, 80–90% of excreted nitrogen", "tag": "FACT" },
+        { "label": "Rate-limiting step", "value": "CPS1, needs NAG to work at all", "tag": "FACT" },
+        { "label": "Safety net", "value": "zone-3 glutamine synthetase catches escaping ammonia", "tag": "FACT" },
+        { "label": "Per-cell rate by zone", "value": "not directly measured", "tag": "UNKNOWN" }
+      ],
+      "parts": ["cps1", "otc", "ass1", "asl", "arg1"]
+    },
+    { "id": "cps1", "kind": "part", "parentId": "urea-cycle", "label": "CPS1", "summary": "the gate: ammonia + bicarbonate → carbamoyl phosphate; needs NAG, switched on by arginine" },
+    { "id": "otc", "kind": "part", "parentId": "urea-cycle", "label": "OTC", "summary": "carbamoyl phosphate + ornithine → citrulline" },
+    { "id": "ass1", "kind": "part", "parentId": "urea-cycle", "label": "ASS1", "summary": "citrulline + aspartate → argininosuccinate; the second nitrogen enters here" },
+    { "id": "asl", "kind": "part", "parentId": "urea-cycle", "label": "ASL", "summary": "argininosuccinate → arginine + fumarate; the fumarate joins the TCA cycle" },
+    { "id": "arg1", "kind": "part", "parentId": "urea-cycle", "label": "ARG1", "summary": "arginine → urea + ornithine; ornithine returns to the mitochondrion" },
+    {
+      "id": "ammonia-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: ammonia",
+      "settings": [
+        { "label": "Carriers", "value": "glutamine + alanine from muscle and gut; portal ammonia ~10x arterial", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "glutamine-net",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Neighbour: glutamine synthetase — the zone-3 safety net",
+      "settings": [
+        { "label": "Role", "value": "perivenous hepatocytes catch ammonia the furnace missed", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "kidneys",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Customer: the kidneys — excretion",
+      "settings": [
+        { "label": "Role", "value": "urea rides blood to the kidney, 10–30 g/day out", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "urea-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "The urea cycle in the resting hepatocyte",
+      "settings": [
+        { "label": "CPS1", "value": "ON at replacement rate — clearing dietary nitrogen", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "CPS1 neighbourhood OPEN in zone 1", "tag": "FACT" },
+        { "label": "Ammonia", "value": "portal blood cleared before it reaches zone 3", "tag": "FACT" }
+      ],
+      "note": "Between meals the furnace idles at replacement rate. After a protein meal, ammonia and arginine both rise, and the cycle runs harder."
+    }
   ],
   "edges": [
     { "id": "e-wnt-frizzled", "source": "wnt-ligands", "target": "frizzled-lrp", "type": "activates", "label": "caught by" },
@@ -588,5 +649,15 @@
     { "id": "e-gallbladder-bile-acid-handling", "source": "gallbladder", "target": "bile-acid-handling", "type": "sets", "label": "storage sets the timing" },
     { "id": "e-bile-resting-bile-acid-handling", "source": "bile-resting", "target": "bile-acid-handling", "type": "instance_of" },
     { "id": "e-bile-acid-handling-bilirubin-handling", "source": "bile-acid-handling", "target": "bilirubin-handling", "type": "sets", "label": "shares the canaliculus — BSEP beside MRP2" }
+,
+    { "id": "e-cps1-otc", "source": "cps1", "target": "otc", "type": "activates", "label": "opens the cycle" },
+    { "id": "e-otc-ass1", "source": "otc", "target": "ass1", "type": "activates", "label": "citrulline leaves the mitochondrion" },
+    { "id": "e-ass1-asl", "source": "ass1", "target": "asl", "type": "activates", "label": "the second nitrogen joins" },
+    { "id": "e-asl-arg1", "source": "asl", "target": "arg1", "type": "activates", "label": "arginine is split" },
+    { "id": "e-arg1-cps1", "source": "arg1", "target": "cps1", "type": "activates", "label": "ornithine returns — the circle turns" },
+    { "id": "e-ammonia-supply-urea-cycle", "source": "ammonia-supply", "target": "urea-cycle", "type": "sets", "label": "ammonia sets the input" },
+    { "id": "e-glutamine-net-urea-cycle", "source": "glutamine-net", "target": "urea-cycle", "type": "sets", "label": "the net sets the furnace's escape limit" },
+    { "id": "e-kidneys-urea-cycle", "source": "kidneys", "target": "urea-cycle", "type": "sets", "label": "the kidneys set the exit" },
+    { "id": "e-urea-resting-urea-cycle", "source": "urea-resting", "target": "urea-cycle", "type": "instance_of" }
   ]
 }
