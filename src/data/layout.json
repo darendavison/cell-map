@@ -121,5 +121,16 @@
   "triglyceride-store": { "x": 1024, "y": 0, "width": 340, "height": 210 },
   "vldl-export": { "x": 1536, "y": 0, "width": 340, "height": 210 },
   "cholesterol-handling": { "x": 2048, "y": 0, "width": 340, "height": 210 },
-  "ketone-bodies": { "x": 2560, "y": 0, "width": 340, "height": 210 }
+  "ketone-bodies": { "x": 2560, "y": 0, "width": 340, "height": 210 },
+  "protein-secretion-resting": { "x": 0, "y": 8800, "width": 600, "height": 460 },
+  "protein-secretion": { "x": 700, "y": 8800, "width": 650, "height": 950 },
+  "amino-acid-supply": { "x": 1450, "y": 8800, "width": 540, "height": 260 },
+  "vitamin-k-supply": { "x": 1450, "y": 9110, "width": 540, "height": 260 },
+  "plasma-demand": { "x": 1450, "y": 9420, "width": 540, "height": 260 },
+  "signal-peptide-entry": { "x": 0, "y": 0, "width": 340, "height": 210 },
+  "er-folding": { "x": 512, "y": 0, "width": 340, "height": 210 },
+  "copii-golgi": { "x": 1024, "y": 0, "width": 340, "height": 210 },
+  "albumin-line": { "x": 1536, "y": 0, "width": 340, "height": 210 },
+  "clotting-line": { "x": 2048, "y": 0, "width": 340, "height": 210 },
+  "complement-line": { "x": 2560, "y": 0, "width": 340, "height": 210 }
 }

@@ -695,6 +695,68 @@
         { "label": "Ketone bodies", "value": "OFF — insulin has the fasting fuel switched off", "tag": "FACT" }
       ],
       "note": "After a meal the refinery runs and the furnace sleeps. In fasting the order reverses: adipose fat floods in, oxidation opens, and ketones ship out to the brain."
+    },
+    {
+      "id": "protein-secretion",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Protein secretion — the factory's shipping dock",
+      "summary": "The hepatocyte is the body's protein factory: it folds albumin, nearly all clotting factors, and most complement in the endoplasmic reticulum, finishes them in the Golgi, and ships them out in vesicles — with a quality-control alarm that can halt the line when folding fails.",
+      "settings": [
+        { "label": "The flagship", "value": "albumin — 10–15 g/day, 50–60% of plasma protein, ~80% of oncotic pressure", "tag": "FACT" },
+        { "label": "The clotting cargo", "value": "fibrinogen, II, V, VII, IX, X, XI, XII, XIII — all liver-made; VIII is endothelial", "tag": "FACT" },
+        { "label": "The vitamin K stamp", "value": "II, VII, IX, X, protein C/S/Z need GGCX γ-carboxylation; warfarin blocks the recycling", "tag": "FACT" },
+        { "label": "The immune cargo", "value": "most complement, C3 the hub — made in the liver", "tag": "FACT" },
+        { "label": "Quality control", "value": "the unfolded-protein response — slow the line, expand the factory, or kill the cell", "tag": "FACT" },
+        { "label": "Albumin synthesis regulation split", "value": "amino-acid supply vs oncotic pressure vs IL-6 suppression — relative weights not pinned down", "tag": "UNKNOWN" }
+      ],
+      "parts": ["signal-peptide-entry", "er-folding", "copii-golgi", "albumin-line", "clotting-line", "complement-line"]
+    },
+    { "id": "signal-peptide-entry", "kind": "part", "parentId": "protein-secretion", "label": "Signal peptide entry (SRP/SEC61)", "summary": "the dock: SRP reads the address tag and parks the ribosome on the ER" },
+    { "id": "er-folding", "kind": "part", "parentId": "protein-secretion", "label": "ER folding (BiP/calnexin/PDI)", "summary": "the workbench: chaperones fold the chain; PDI sets the disulfide bonds" },
+    { "id": "copii-golgi", "kind": "part", "parentId": "protein-secretion", "label": "COPII vesicles and Golgi", "summary": "the truck and the finisher: COPII carries folded cargo; the Golgi adds sugars and sorts" },
+    { "id": "albumin-line", "kind": "part", "parentId": "protein-secretion", "label": "Albumin line (ALB)", "summary": "the flagship: 10–15 g/day, half-life ~19 days, ships constitutively, almost no storage" },
+    { "id": "clotting-line", "kind": "part", "parentId": "protein-secretion", "label": "Clotting line (F2/F7/F9/F10/GGCX)", "summary": "the cascade's cargo: vitamin K–dependent factors stamped by GGCX; factor VII falls first" },
+    { "id": "complement-line", "kind": "part", "parentId": "protein-secretion", "label": "Complement line (C3/C4)", "summary": "the immune cargo: most complement made here; C3 is the hub" },
+    {
+      "id": "amino-acid-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: amino acids from portal blood",
+      "settings": [
+        { "label": "Role", "value": "dietary protein digested and delivered by the portal vein feeds the line; its nitrogen ends up as urea (Mechanism 09)", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "vitamin-k-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: vitamin K from diet and gut bacteria",
+      "settings": [
+        { "label": "Role", "value": "the stamp's cofactor — GGCX needs it to carboxylate factors II, VII, IX, X and protein C/S; warfarin blocks its recycling", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "plasma-demand",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Customers: plasma oncotic pressure and clotting readiness",
+      "settings": [
+        { "label": "Role", "value": "low oncotic pressure and bleeding risk set the factory's output; factor VII's 6-hour half-life makes the INR move first", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "protein-secretion-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Protein secretion in the fed hepatocyte",
+      "settings": [
+        { "label": "Albumin", "value": "ON — 10–15 g/day shipping constitutively", "tag": "FACT" },
+        { "label": "Clotting factors", "value": "ON — the full cascade stocked, vitamin K stamp applied", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "secretory programme OPEN", "tag": "FACT" },
+        { "label": "Unfolded-protein response", "value": "QUIET — folding keeping pace with the line", "tag": "FACT" }
+      ],
+      "note": "In the fed hepatocyte the dock runs at full pace: albumin, clotting factors and complement ship as they are made. In liver failure the factory shrinks — factor VII falls first and the INR is the first number to move."
     }
   ],
   "edges": [
@@ -806,6 +868,17 @@
     { "id": "e-tissue-customers-lipid-handling", "source": "tissue-customers", "target": "lipid-handling", "type": "sets", "label": "the tissues' demand sets the shipping" },
     { "id": "e-lipid-resting-lipid-handling", "source": "lipid-resting", "target": "lipid-handling", "type": "instance_of" },
     { "id": "e-lipid-handling-bile-acid-handling", "source": "lipid-handling", "target": "bile-acid-handling", "type": "sets", "label": "cholesterol feeds bile-acid synthesis" },
-    { "id": "e-lipid-handling-glucose-glycogen", "source": "lipid-handling", "target": "glucose-glycogen", "type": "sets", "label": "glycerol feeds gluconeogenesis" }
+    { "id": "e-lipid-handling-glucose-glycogen", "source": "lipid-handling", "target": "glucose-glycogen", "type": "sets", "label": "glycerol feeds gluconeogenesis" },
+    { "id": "e-signal-peptide-entry-er-folding", "source": "signal-peptide-entry", "target": "er-folding", "type": "sets", "label": "the docked chain enters the folding bench" },
+    { "id": "e-er-folding-copii-golgi", "source": "er-folding", "target": "copii-golgi", "type": "sets", "label": "folded cargo loads the truck" },
+    { "id": "e-copii-golgi-albumin-line", "source": "copii-golgi", "target": "albumin-line", "type": "sets", "label": "the finisher releases the flagship" },
+    { "id": "e-copii-golgi-clotting-line", "source": "copii-golgi", "target": "clotting-line", "type": "sets", "label": "the finisher releases the clotting cargo" },
+    { "id": "e-copii-golgi-complement-line", "source": "copii-golgi", "target": "complement-line", "type": "sets", "label": "the finisher releases the immune cargo" },
+    { "id": "e-amino-acid-supply-protein-secretion", "source": "amino-acid-supply", "target": "protein-secretion", "type": "sets", "label": "amino acids from the portal blood feed the line" },
+    { "id": "e-vitamin-k-supply-protein-secretion", "source": "vitamin-k-supply", "target": "protein-secretion", "type": "sets", "label": "vitamin K stamps the clotting factors" },
+    { "id": "e-plasma-demand-protein-secretion", "source": "plasma-demand", "target": "protein-secretion", "type": "sets", "label": "plasma demand sets the factory's output" },
+    { "id": "e-protein-secretion-resting-protein-secretion", "source": "protein-secretion-resting", "target": "protein-secretion", "type": "instance_of" },
+    { "id": "e-protein-secretion-bilirubin-handling", "source": "protein-secretion", "target": "bilirubin-handling", "type": "sets", "label": "albumin carries unconjugated bilirubin to the liver" },
+    { "id": "e-protein-secretion-lipid-handling", "source": "protein-secretion", "target": "lipid-handling", "type": "sets", "label": "APOB100 is built on this line — VLDL ships from this dock" }
   ]
 }
