@@ -11,6 +11,46 @@
     { "id": "mesoderm", "kind": "germ_layer", "parentId": "human-body", "label": "Mesoderm" },
     { "id": "endoderm", "kind": "germ_layer", "parentId": "human-body", "label": "Endoderm" },
     {
+      "id": "rep-cell",
+      "kind": "cell_type",
+      "parentId": "mesoderm",
+      "label": "REP cell (kidney — renal EPO-producing)",
+      "summary": "Peritubular interstitial fibroblast. Sits directly against a capillary and measures blood oxygen for the whole body."
+    },
+    {
+      "id": "rep-cell-resting",
+      "kind": "instance",
+      "parentId": "rep-cell",
+      "label": "REP cell — resting, at its capillary",
+      "settings": [
+        { "label": "Identity", "value": "peritubular interstitial fibroblast, CD73+ / PDGFRβ+", "tag": "FACT" },
+        { "label": "Location", "value": "directly against a capillary — the gauge touches the pipe", "tag": "FACT" },
+        { "label": "Oxygen sensed", "value": "tracks arterial blood oxygen (kidney takes ~1/5 of cardiac output, uses little)", "tag": "FACT" },
+        { "label": "PHD destruction", "value": "FAST — HIF-2α destroyed as made", "tag": "FACT" },
+        { "label": "Steady-state HIF-2α", "value": "near zero — EPO programme OFF", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "EPO neighbourhood OPEN (kidney element, ~6–14 kb upstream); most other hypoxia targets as per fibroblast programme", "tag": "FACT" },
+        { "label": "Population behaviour", "value": "most REP cells OFF at rest; falling oxygen RECRUITS more cells rather than raising per-cell output", "tag": "FACT" },
+        { "label": "Per-cell EPO output rate", "value": "not directly measured", "tag": "UNKNOWN" }
+      ],
+      "note": "In chronic kidney disease this cell converts to a scar-making myofibroblast and its EPO programme is methylated SHUT — anaemia of kidney disease, and PHD-inhibitor drugs lose effect. The lock applied to the wrong state."
+    },
+    {
+      "id": "hif-template-ref",
+      "kind": "mechanism_template",
+      "parentId": "rep-cell",
+      "label": "HIF oxygen sensing — shared template (full board under Hepatocyte)"
+    },
+    {
+      "id": "blood-oxygen",
+      "kind": "external_factor",
+      "parentId": "rep-cell",
+      "label": "External factor: blood oxygen",
+      "settings": [
+        { "label": "Role", "value": "the input this cell exists to measure", "tag": "FACT" },
+        { "label": "Drug that fakes it", "value": "roxadustat blocks PHDs → HIF-2α survives → EPO rises", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "hepatocyte",
       "kind": "cell_type",
       "parentId": "endoderm",
@@ -121,6 +161,9 @@
     { "id": "nac", "kind": "part", "parentId": "apap-handling", "label": "N-acetylcysteine (NAC)", "summary": "the antidote: resupplies cysteine, refills the shield; best within ~8 hours" }
   ],
   "edges": [
+    { "id": "e-rep-cell-mesoderm", "source": "rep-cell", "target": "mesoderm", "type": "part_of" },
+    { "id": "e-rep-resting-hif", "source": "rep-cell-resting", "target": "hif-template-ref", "type": "instance_of" },
+    { "id": "e-blood-oxygen-rep", "source": "blood-oxygen", "target": "rep-cell-resting", "type": "sets", "label": "oxygen sets the destruction rate" },
     { "id": "e-root-ecto", "source": "ectoderm", "target": "human-body", "type": "part_of" },
     { "id": "e-root-meso", "source": "mesoderm", "target": "human-body", "type": "part_of" },
     { "id": "e-root-endo", "source": "endoderm", "target": "human-body", "type": "part_of" },
