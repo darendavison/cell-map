@@ -58,5 +58,15 @@
   "hepcidin": { "x": 650, "y": 0, "width": 350, "height": 210 },
   "ferroportin": { "x": 1250, "y": 0, "width": 350, "height": 210 },
   "transferrin": { "x": 1850, "y": 0, "width": 350, "height": 210 },
-  "ferritin": { "x": 1250, "y": 460, "width": 350, "height": 210 }
+  "ferritin": { "x": 1250, "y": 460, "width": 350, "height": 210 },
+  "bilirubin-handling": { "x": 4000, "y": 450, "width": 650, "height": 950 },
+  "heme-breakdown": { "x": 0, "y": 0, "width": 350, "height": 210 },
+  "albumin-transport": { "x": 500, "y": 0, "width": 350, "height": 210 },
+  "ugt1a1": { "x": 1000, "y": 0, "width": 350, "height": 210 },
+  "mrp2": { "x": 1600, "y": 0, "width": 350, "height": 210 },
+  "mrp3": { "x": 1000, "y": 450, "width": 350, "height": 210 },
+  "oatp-reuptake": { "x": 1600, "y": 450, "width": 350, "height": 210 },
+  "red-cell-death": { "x": 3400, "y": 0, "width": 500, "height": 260 },
+  "gut-finish": { "x": 4000, "y": 0, "width": 500, "height": 260 },
+  "bilirubin-resting": { "x": 3400, "y": 450, "width": 500, "height": 460 }
 }

@@ -337,6 +337,59 @@
         { "label": "Plasma iron", "value": "steady — recycling matches the marrow's draw", "tag": "FACT" }
       ],
       "note": "This cell runs the body's iron tap while also being Mechanisms 01–03's home — the headquarters is a hepatocyte."
+    },
+    {
+      "id": "bilirubin-handling",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Bilirubin handling — the disposal conveyor",
+      "summary": "Every dead red cell leaves a toxic yellow pigment. The liver converts it (UGT1A1), pumps it into bile (MRP2), and gut bacteria finish it. Which fraction piles up in blood names the broken station.",
+      "settings": [
+        { "label": "Production", "value": "250–350 mg/day; ~80% from dead red cells; ~34 mg per gram of haemoglobin", "tag": "FACT" },
+        { "label": "Rate-limiting step", "value": "UGT1A1 conjugation — the converter is the conveyor's narrow point", "tag": "FACT" },
+        { "label": "Gilbert syndrome", "value": "~5–10% of people run the converter at ~30% activity — benign", "tag": "ESTIMATE" },
+        { "label": "Newborns", "value": "production ~2× the adult rate per kg, converter immature — jaundice is the predictable result", "tag": "FACT" },
+        { "label": "Unconjugated uptake transporter", "value": "not fully settled", "tag": "UNKNOWN" }
+      ],
+      "parts": ["heme-breakdown", "albumin-transport", "ugt1a1", "mrp2", "mrp3", "oatp-reuptake"]
+    },
+    { "id": "heme-breakdown", "kind": "part", "parentId": "bilirubin-handling", "label": "Heme breakdown (HMOX1 + BLVR)", "summary": "cracks heme in the spleen macrophage: iron goes to recycling (Mechanism 05), pigment comes here" },
+    { "id": "albumin-transport", "kind": "part", "parentId": "bilirubin-handling", "label": "Albumin transport", "summary": "the pigment is water-insoluble and toxic free; it rides albumin to the liver under guard" },
+    { "id": "ugt1a1", "kind": "part", "parentId": "bilirubin-handling", "label": "UGT1A1", "summary": "the converter: attaches glucuronic acid, makes the pigment water-soluble — same enzyme family as Mechanism 02's safe exit" },
+    { "id": "mrp2", "kind": "part", "parentId": "bilirubin-handling", "label": "MRP2 (ABCC2)", "summary": "the pump: ATP-driven export of conjugated bilirubin into bile; loss = Dubin–Johnson" },
+    { "id": "mrp3", "kind": "part", "parentId": "bilirubin-handling", "label": "MRP3 (ABCC3)", "summary": "the escape hatch: spills conjugated bilirubin back to blood when the pump is saturated" },
+    { "id": "oatp-reuptake", "kind": "part", "parentId": "bilirubin-handling", "label": "OATP1B1/1B3 reuptake", "summary": "downstream hepatocytes pick up the spill and try again — hepatocyte hopping; loss of both = Rotor syndrome" },
+    {
+      "id": "red-cell-death",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Source: the spleen macrophage's bite",
+      "settings": [
+        { "label": "One event, two cargoes", "value": "iron → Mechanism 05's recycling river; pigment → this conveyor", "tag": "FACT" },
+        { "label": "Rate", "value": "~2 million red cells per second (Mechanism 04)", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "gut-finish",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Exit: gut bacteria finish the job",
+      "settings": [
+        { "label": "Bilirubin reductase (BilR)", "value": "found only in 2024; makes urobilinogen in the colon", "tag": "FACT" },
+        { "label": "End products", "value": "stercobilin browns the stool; a trace of urobilin yellows urine", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "bilirubin-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Bilirubin handling in the resting hepatocyte",
+      "settings": [
+        { "label": "Serum bilirubin", "value": "0.2–1.2 mg/dL — the conveyor keeps up", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "UGT1A1 neighbourhood OPEN — this cell is the converter station", "tag": "FACT" },
+        { "label": "Hopping", "value": "idle — MRP2 keeps up, the escape hatch is shut", "tag": "FACT" }
+      ],
+      "note": "Loop 2 closes here: Mechanism 04's red cells die, Mechanism 05 takes their iron, this conveyor takes their pigment. One corpse, two cargoes, both delivered."
     }
   ],
   "edges": [
@@ -388,6 +441,14 @@
     { "id": "e-erfe-arrival-iron-handling", "source": "erfe-arrival", "target": "iron-handling", "type": "sets", "label": "demand opens the valve (via hepcidin ↓)" },
     { "id": "e-recycling-macrophage-iron-handling", "source": "recycling-macrophage", "target": "iron-handling", "type": "sets", "label": "recycling sets the supply" },
     { "id": "e-iron-resting-iron-handling", "source": "iron-resting", "target": "iron-handling", "type": "instance_of" },
-    { "id": "e-iron-handling-hif-oxygen-sensing", "source": "iron-handling", "target": "hif-oxygen-sensing", "type": "sets", "label": "iron supply sets the sensor's cofactor (Fe²⁺)" }
+    { "id": "e-iron-handling-hif-oxygen-sensing", "source": "iron-handling", "target": "hif-oxygen-sensing", "type": "sets", "label": "iron supply sets the sensor's cofactor (Fe²⁺)" },
+    { "id": "e-heme-breakdown-albumin-transport", "source": "heme-breakdown", "target": "albumin-transport", "type": "activates", "label": "ships the pigment" },
+    { "id": "e-albumin-transport-ugt1a1", "source": "albumin-transport", "target": "ugt1a1", "type": "activates", "label": "delivers to the converter" },
+    { "id": "e-ugt1a1-mrp2", "source": "ugt1a1", "target": "mrp2", "type": "activates", "label": "makes it pumpable" },
+    { "id": "e-mrp3-oatp-reuptake", "source": "mrp3", "target": "oatp-reuptake", "type": "sets", "label": "the spill is picked up downstream" },
+    { "id": "e-oatp-reuptake-mrp2", "source": "oatp-reuptake", "target": "mrp2", "type": "activates", "label": "hands it to the pump again" },
+    { "id": "e-red-cell-death-bilirubin-handling", "source": "red-cell-death", "target": "bilirubin-handling", "type": "sets", "label": "production sets the conveyor's load" },
+    { "id": "e-gut-finish-bilirubin-handling", "source": "gut-finish", "target": "bilirubin-handling", "type": "sets", "label": "the finish line" },
+    { "id": "e-bilirubin-resting-bilirubin-handling", "source": "bilirubin-resting", "target": "bilirubin-handling", "type": "instance_of" }
   ]
 }
