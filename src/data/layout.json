@@ -37,5 +37,17 @@
   "cyp2e1": { "x": 0, "y": 280, "width": 320, "height": 190 },
   "napqi": { "x": 950, "y": 400, "width": 320, "height": 190 },
   "nac": { "x": 0, "y": 510, "width": 320, "height": 190 },
-  "glutathione": { "x": 450, "y": 510, "width": 320, "height": 190 }
+  "glutathione": { "x": 450, "y": 510, "width": 320, "height": 190 },
+  "erythroid-precursor": { "x": 560, "y": 0, "width": 500, "height": 220 },
+  "epo-arrival": { "x": 0, "y": 0, "width": 540, "height": 350 },
+  "erythroid-resting": { "x": 0, "y": 500, "width": 560, "height": 680 },
+  "epo-signalling": { "x": 750, "y": 500, "width": 640, "height": 1200 },
+  "red-cell-output": { "x": 1590, "y": 500, "width": 530, "height": 450 },
+  "epor": { "x": 0, "y": 0, "width": 350, "height": 200 },
+  "jak2": { "x": 500, "y": 0, "width": 350, "height": 200 },
+  "stat5": { "x": 1000, "y": 0, "width": 350, "height": 200 },
+  "bcl-xl": { "x": 1500, "y": 0, "width": 350, "height": 200 },
+  "gata1": { "x": 0, "y": 500, "width": 350, "height": 200 },
+  "tfrc": { "x": 500, "y": 500, "width": 350, "height": 200 },
+  "hemoglobin": { "x": 1500, "y": 500, "width": 350, "height": 200 }
 }

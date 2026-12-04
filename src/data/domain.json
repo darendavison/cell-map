@@ -217,7 +217,73 @@
     { "id": "cyp2e1", "kind": "part", "parentId": "apap-handling", "label": "CYP2E1", "summary": "the side channel: oxidises APAP to NAPQI; concentrated in the pericentral zone; induced by chronic alcohol" },
     { "id": "napqi", "kind": "part", "parentId": "apap-handling", "label": "NAPQI", "summary": "reactive intermediate; attacks proteins on contact" },
     { "id": "glutathione", "kind": "part", "parentId": "apap-handling", "label": "Glutathione (GSH)", "summary": "the shield: neutralises NAPQI on contact; finite stockpile, rebuilt from cysteine" },
-    { "id": "nac", "kind": "part", "parentId": "apap-handling", "label": "N-acetylcysteine (NAC)", "summary": "the antidote: resupplies cysteine, refills the shield; best within ~8 hours" }
+    { "id": "nac", "kind": "part", "parentId": "apap-handling", "label": "N-acetylcysteine (NAC)", "summary": "the antidote: resupplies cysteine, refills the shield; best within ~8 hours" },
+    {
+      "id": "erythroid-precursor",
+      "kind": "cell_type",
+      "parentId": "mesoderm",
+      "label": "Erythroid precursor (bone marrow — red-cell maker)",
+      "summary": "Lives in erythroblastic islands around a central macrophage. Its one job: become red blood cells."
+    },
+    {
+      "id": "epo-signalling",
+      "kind": "mechanism_template",
+      "parentId": "erythroid-precursor",
+      "label": "EPO signalling — rescue and amplify",
+      "summary": "A hormone from the kidney rescues precursors from scheduled death and multiplies them by division. A relay with amplification, not a balance.",
+      "settings": [
+        { "label": "Signal", "value": "EPO, made by kidney REP cells when HIF-2α survives (Mechanism 01)", "tag": "FACT" },
+        { "label": "Receiver", "value": "EPOR — pre-formed dimer, JAK2 already attached; the hormone's twist switches JAK2 on", "tag": "FACT" },
+        { "label": "Main lever", "value": "RESCUE, not creation — EPO blocks scheduled apoptosis (via Bcl-xL)", "tag": "FACT" },
+        { "label": "Amplification", "value": "each rescued precursor divides 3–5 more times before maturing", "tag": "FACT" },
+        { "label": "Signal half-life", "value": "EPO ~5–6 h in plasma — the signal tracks the kidney's current reading", "tag": "FACT" },
+        { "label": "Per-progenitor EPOR copy numbers", "value": "not directly measured", "tag": "UNKNOWN" }
+      ],
+      "parts": ["epor", "jak2", "stat5", "bcl-xl", "gata1", "tfrc", "hemoglobin"]
+    },
+    { "id": "epor", "kind": "part", "parentId": "epo-signalling", "label": "EPOR", "summary": "the receiver: pre-formed dimer on the precursor's surface, densest on CFU-E and proerythroblasts" },
+    { "id": "jak2", "kind": "part", "parentId": "epo-signalling", "label": "JAK2", "summary": "the trigger kinase, pre-attached to EPOR; fires within minutes of binding" },
+    { "id": "stat5", "kind": "part", "parentId": "epo-signalling", "label": "STAT5", "summary": "the main transcription factor: docks on EPOR, dimerises, enters the nucleus" },
+    { "id": "bcl-xl", "kind": "part", "parentId": "epo-signalling", "label": "Bcl-xL (BCL2L1)", "summary": "the survival protein STAT5 turns on — blocks apoptosis" },
+    { "id": "gata1", "kind": "part", "parentId": "epo-signalling", "label": "GATA1", "summary": "the master writer of the red-cell programme: globins, EPOR itself, survival" },
+    { "id": "tfrc", "kind": "part", "parentId": "epo-signalling", "label": "Transferrin receptor (CD71)", "summary": "the iron door: pulls transferrin-bound iron in for haemoglobin" },
+    { "id": "hemoglobin", "kind": "part", "parentId": "epo-signalling", "label": "Haemoglobin", "summary": "the cargo: two α + two β globin chains, each with a heme; ~270 million per mature red cell (ESTIMATE)" },
+    {
+      "id": "epo-arrival",
+      "kind": "external_factor",
+      "parentId": "erythroid-precursor",
+      "label": "Signal arriving: EPO from the kidney",
+      "settings": [
+        { "label": "At rest", "value": "plasma EPO ~0.01–0.03 U/mL", "tag": "FACT" },
+        { "label": "In hypoxia / anaemia", "value": "rises 100–1000×", "tag": "FACT" },
+        { "label": "Drug forms", "value": "epoetin, darbepoetin, CERA — same signal, longer half-lives", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "erythroid-resting",
+      "kind": "instance",
+      "parentId": "erythroid-precursor",
+      "label": "Erythroid precursor — resting marrow",
+      "settings": [
+        { "label": "EPO level", "value": "LOW — basal signal only", "tag": "FACT" },
+        { "label": "Scheduled death", "value": "~10–15% of CFU-E progenitors die by apoptosis daily at rest", "tag": "FACT" },
+        { "label": "Output", "value": "steady — ~1% of the red-cell pool replaced daily", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "globin + EPOR neighbourhoods OPEN — written by GATA1", "tag": "FACT" },
+        { "label": "Output lifespan", "value": "each red cell lives ~120 days", "tag": "FACT" }
+      ],
+      "note": "At rest, this mechanism's quiet drama is cells dying on schedule. EPO's job is deciding how many don't."
+    },
+    {
+      "id": "red-cell-output",
+      "kind": "external_factor",
+      "parentId": "erythroid-precursor",
+      "label": "Output: new red cells → oxygen delivery",
+      "settings": [
+        { "label": "The loop closing", "value": "more red cells → more oxygen → kidney PHDs restart → HIF-2α destroyed → EPO falls", "tag": "FACT" },
+        { "label": "Timescale", "value": "reticulocytes rise within ~10 days; haemoglobin in 2–6 weeks", "tag": "FACT" }
+      ],
+      "note": "This output is the blood-oxygen factor on the REP cell board, seen from the receiving end — loop 1 closes there. ~120 days later these cells die in the spleen and send bilirubin to the hepatocyte: loop 2, nominated."
+    }
   ],
   "edges": [
     { "id": "e-wnt-frizzled", "source": "wnt-ligands", "target": "frizzled-lrp", "type": "activates", "label": "caught by" },
@@ -251,6 +317,15 @@
     { "id": "e-dose-apap", "source": "apap-dose", "target": "apap-handling", "type": "sets", "label": "dose sets the race" },
     { "id": "e-periportal-apap", "source": "apap-periportal", "target": "apap-handling", "type": "instance_of" },
     { "id": "e-pericentral-apap", "source": "apap-pericentral", "target": "apap-handling", "type": "instance_of" },
-    { "id": "e-oxygen-apap", "source": "oxygen-dial-pericentral", "target": "apap-handling", "type": "sets", "label": "low oxygen — least reserve when the shield fails" }
+    { "id": "e-oxygen-apap", "source": "oxygen-dial-pericentral", "target": "apap-handling", "type": "sets", "label": "low oxygen — least reserve when the shield fails" },
+    { "id": "e-erythroid-precursor-mesoderm", "source": "erythroid-precursor", "target": "mesoderm", "type": "part_of" },
+    { "id": "e-epor-jak2", "source": "epor", "target": "jak2", "type": "activates", "label": "the twist switches it on" },
+    { "id": "e-jak2-stat5", "source": "jak2", "target": "stat5", "type": "activates", "label": "phosphorylates" },
+    { "id": "e-stat5-bcl-xl", "source": "stat5", "target": "bcl-xl", "type": "activates", "label": "survival ON" },
+    { "id": "e-gata1-hemoglobin", "source": "gata1", "target": "hemoglobin", "type": "activates", "label": "drives globin production" },
+    { "id": "e-tfrc-hemoglobin", "source": "tfrc", "target": "hemoglobin", "type": "sets", "label": "iron supply sets how much can be built" },
+    { "id": "e-epo-arrival-signalling", "source": "epo-arrival", "target": "epo-signalling", "type": "sets", "label": "the kidney's reading sets the rescue rate" },
+    { "id": "e-erythroid-resting-signalling", "source": "erythroid-resting", "target": "epo-signalling", "type": "instance_of" },
+    { "id": "e-epo-signalling-output", "source": "epo-signalling", "target": "red-cell-output", "type": "activates", "label": "ships red cells" }
   ]
 }
