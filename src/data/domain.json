@@ -2,6 +2,65 @@
   "rootId": "human-body",
   "nodes": [
     {
+      "id": "wnt-beta-catenin",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Wnt / β-catenin — the pattern-writer",
+      "summary": "A neighbour's signal switches OFF β-catenin's destruction. The Wnt gradient off the central vein is what writes the two zones every other board on this page obeys.",
+      "settings": [
+        { "label": "Signal", "value": "Wnt2 + Wnt9b, secreted by central-vein endothelium — the hepatocyte does not make its own zonation signal", "tag": "FACT" },
+        { "label": "Range", "value": "short — Wnts are lipid-tagged (PORCN) and stick near their source; that is how the gradient stays a gradient", "tag": "FACT" },
+        { "label": "No-Wnt state", "value": "β-catenin phosphorylated and shredded within minutes (APC/Axin/CK1α/GSK3β/β-TrCP complex)", "tag": "FACT" },
+        { "label": "Counter-gradient", "value": "APC is HIGH near the portal vein, LOW near the central vein — brake at one end, accelerator at the other", "tag": "FACT" },
+        { "label": "Share of zonated liver genes under β-catenin", "value": "~30%", "tag": "ESTIMATE" },
+        { "label": "Per-cell β-catenin copy numbers by zone", "value": "not directly measured", "tag": "UNKNOWN" }
+      ],
+      "parts": ["wnt-ligands", "wnt-export", "frizzled-lrp", "destruction-complex", "beta-catenin", "tcf-lef"]
+    },
+    { "id": "wnt-ligands", "kind": "part", "parentId": "wnt-beta-catenin", "label": "Wnt2 / Wnt9b", "summary": "the message: greasy short-range signal proteins from the vessel wall" },
+    { "id": "wnt-export", "kind": "part", "parentId": "wnt-beta-catenin", "label": "Wnt export (PORCN + WLS)", "summary": "PORCN lipid-tags every Wnt; WLS escorts it out. No tag, no signal." },
+    { "id": "frizzled-lrp", "kind": "part", "parentId": "wnt-beta-catenin", "label": "Frizzled + LRP5/6", "summary": "the catchers on the hepatocyte surface; both must engage" },
+    { "id": "destruction-complex", "kind": "part", "parentId": "wnt-beta-catenin", "label": "Destruction complex (APC · Axin · CK1α · GSK3β · β-TrCP)", "summary": "runs constantly when no Wnt arrives; the VHL-role of this mechanism" },
+    { "id": "beta-catenin", "kind": "part", "parentId": "wnt-beta-catenin", "label": "β-catenin (CTNNB1)", "summary": "made continuously; its LEVEL is the signal — production minus condition-dependent destruction, same equation as HIF" },
+    { "id": "tcf-lef", "kind": "part", "parentId": "wnt-beta-catenin", "label": "TCF/LEF factors", "summary": "sit on target genes as repressors; β-catenin flips them to activators" },
+    { "id": "cyp2e1-ref", "kind": "part", "parentId": "wnt-beta-catenin", "label": "CYP2E1 — its address is set here (full card on the Acetaminophen board)" },
+    {
+      "id": "wnt-source",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Neighbour: central-vein endothelium",
+      "settings": [
+        { "label": "Secretes", "value": "Wnt2 + Wnt9b", "tag": "FACT" },
+        { "label": "After liver injury (mice)", "value": "Wnt2 rises ~45×, Wnt9b ~18× within 12 h — the pattern-writer turns up for regeneration", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "wnt-periportal",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Wnt in the periportal hepatocyte",
+      "settings": [
+        { "label": "Wnt received", "value": "almost none — far end of the gradient", "tag": "FACT" },
+        { "label": "APC brake", "value": "HIGH", "tag": "FACT" },
+        { "label": "β-catenin", "value": "shredded as made — programme OFF", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "pericentral neighbourhoods SHUT; glucose-making + urea OPEN (CPS1)", "tag": "FACT" }
+      ],
+      "note": "This cell's settings are board 1's periportal card, explained from upstream."
+    },
+    {
+      "id": "wnt-pericentral",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Wnt in the pericentral hepatocyte",
+      "settings": [
+        { "label": "Wnt received", "value": "HIGH — beside the source", "tag": "FACT" },
+        { "label": "APC brake", "value": "LOW", "tag": "FACT" },
+        { "label": "β-catenin", "value": "survives, enters nucleus, targets ON: GLUL, CYP2E1, CYP1A2", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "detox + fat-making neighbourhoods OPEN — written by this mechanism", "tag": "FACT" }
+      ],
+      "note": "No Wnt → no CYP2E1 → no acetaminophen injury: endothelial-Wls knockout mice are APAP-resistant."
+    },
+    {
       "id": "human-body",
       "kind": "organism",
       "label": "Human body — one genome, many cell types",
@@ -161,6 +220,15 @@
     { "id": "nac", "kind": "part", "parentId": "apap-handling", "label": "N-acetylcysteine (NAC)", "summary": "the antidote: resupplies cysteine, refills the shield; best within ~8 hours" }
   ],
   "edges": [
+    { "id": "e-wnt-frizzled", "source": "wnt-ligands", "target": "frizzled-lrp", "type": "activates", "label": "caught by" },
+    { "id": "e-frizzled-destruction", "source": "frizzled-lrp", "target": "destruction-complex", "type": "inhibits", "label": "switches OFF" },
+    { "id": "e-destruction-beta-catenin", "source": "destruction-complex", "target": "beta-catenin", "type": "inhibits", "label": "shreds within minutes (no Wnt)" },
+    { "id": "e-beta-catenin-tcf", "source": "beta-catenin", "target": "tcf-lef", "type": "activates", "label": "flips the switch" },
+    { "id": "e-wnt-source-template", "source": "wnt-source", "target": "wnt-beta-catenin", "type": "sets", "label": "distance from the vein sets the dose" },
+    { "id": "e-wnt-periportal-template", "source": "wnt-periportal", "target": "wnt-beta-catenin", "type": "instance_of" },
+    { "id": "e-wnt-pericentral-template", "source": "wnt-pericentral", "target": "wnt-beta-catenin", "type": "instance_of" },
+    { "id": "e-wnt-apap", "source": "wnt-beta-catenin", "target": "apap-handling", "type": "sets", "label": "writes the CYP2E1 gradient the drug meets" },
+    { "id": "e-beta-catenin-cyp2e1-ref", "source": "beta-catenin", "target": "cyp2e1-ref", "type": "activates", "label": "sets CYP2E1's address" },
     { "id": "e-rep-cell-mesoderm", "source": "rep-cell", "target": "mesoderm", "type": "part_of" },
     { "id": "e-rep-resting-hif", "source": "rep-cell-resting", "target": "hif-template-ref", "type": "instance_of" },
     { "id": "e-blood-oxygen-rep", "source": "blood-oxygen", "target": "rep-cell-resting", "type": "sets", "label": "oxygen sets the destruction rate" },
