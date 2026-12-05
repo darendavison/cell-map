@@ -785,6 +785,28 @@
     { "id": "zonation-rebuild", "kind": "part", "parentId": "regeneration", "label": "Zonation rebuild", "summary": "Wnt/β-catenin re-establishes the zone 1/3 pattern in the new tissue — zones must be rebuilt, not just maintained" },
     { "id": "nonparenchymal-wave", "kind": "part", "parentId": "regeneration", "label": "The non-parenchymal wave", "summary": "stellate (the HGF source), endothelial and Kupffer cells divide in sequence 24–48 h after the hepatocytes" },
     {
+      "id": "cell-death-survival",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Cell death & survival — the decision board",
+      "summary": "Every hepatocyte carries three ways to die and a set of vetoes that hold them off — and which one fires decides whether the liver loses a cell quietly, loses it loudly, or keeps it. Apoptosis dismantles the cell silently for eating by neighbours; necroptosis bursts it and sounds the alarm; ferroptosis is iron-driven damage to the cell's fats, guarded only by GPX4. Over all three sits the survival panel: NF-κB, AKT and the BCL-2 family raising the threshold while the organ still needs the cell.",
+      "settings": [
+        { "label": "The three exits", "value": "Apoptosis (quiet dismantling via caspase-3/7) — Necroptosis (RIPK1/RIPK3 → MLKL pore, loud rupture) — Ferroptosis (iron-driven lipid peroxidation, GPX4 the only guard, named 2012)", "tag": "FACT" },
+        { "label": "The hepatocyte twist", "value": "a type II cell: caspase-8 alone cannot finish FAS death — it must cut Bid, and Bid must open the mitochondria (cytochrome c + Smac) to mature caspase-3. Bid-deficient mice survive an anti-Fas dose that is fatal hepatitis in wild-type mice", "tag": "FACT" },
+        { "label": "The APAP endpoint", "value": "NAPQI → glutathione depletion → JNK to the mitochondria → MPT pore opens → ATP stops — and the cell dies by necrosis, not apoptosis. Caspases are barely involved; the mitochondrion is the executioner", "tag": "FACT" },
+        { "label": "The veto panel", "value": "NF-κB writes survival genes (c-FLIP, IAPs); AKT silences pro-death BH3-only proteins; BCL-2/BCL-xL hold BAX/BAK shut at the mitochondrion. Same FAS signal can flip to growth when the vetoes are on", "tag": "FACT" },
+        { "label": "The zone rule", "value": "zone-3 hepatocytes die first in almost every injury — highest CYP2E1, lowest glutathione, lowest oxygen. The Wnt gradient that writes the zones is also the death map", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "death and survival programmes OPEN in the at-risk hepatocyte", "tag": "FACT" }
+      ],
+      "parts": ["death-receptor-route", "mitochondrial-route", "executioner-caspases", "necroptosis-route", "survival-vetoes", "ferroptosis-route"]
+    },
+    { "id": "death-receptor-route", "kind": "part", "parentId": "cell-death-survival", "label": "Death-receptor route (FAS / TNF-R1 → caspase-8)", "summary": "the order from outside: FasL/TNF-α bind FAS (CD95) or TNF-R1 → FADD/TRADD → caspase-8 in the DISC. Hepatocytes carry the highest constitutive FAS expression of any cell — built to hear the order" },
+    { "id": "mitochondrial-route", "kind": "part", "parentId": "cell-death-survival", "label": "Mitochondrial route (BAX/BAK → apoptosome)", "summary": "the decision from inside: BAX/BAK open the mitochondrial outer membrane → cytochrome c + Smac escape → APAF-1 apoptosome → caspase-9. In the hepatocyte this is the required amplifier, not an alternative" },
+    { "id": "executioner-caspases", "kind": "part", "parentId": "cell-death-survival", "label": "Executioners (caspase-3/7)", "summary": "both routes end here: caspase-3/7 cut the DNA into neat pieces and package the cell into apoptotic bodies for neighbours to eat — silent, no spill" },
+    { "id": "necroptosis-route", "kind": "part", "parentId": "cell-death-survival", "label": "Necroptosis (RIPK1/RIPK3 → MLKL)", "summary": "the backup exit: when caspase-8 is blocked, the kinases build the necrosome, MLKL is phosphorylated and pores the membrane — the cell swells, bursts, and spills damage signals" },
+    { "id": "survival-vetoes", "kind": "part", "parentId": "cell-death-survival", "label": "Survival vetoes (NF-κB / AKT / BCL-2)", "summary": "the panel that holds death off: NF-κB writes c-FLIP and IAPs, AKT silences BH3-only proteins, BCL-2/BCL-xL hold BAX/BAK shut — their level is the threshold" },
+    { "id": "ferroptosis-route", "kind": "part", "parentId": "cell-death-survival", "label": "Ferroptosis (iron + GPX4)", "summary": "the rust death: iron catalyses runaway lipid peroxidation in the membranes; GPX4, running on glutathione, is the only guard — when it fails, the membranes fail" },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -946,6 +968,47 @@
         { "label": "DNA shape here", "value": "cell-cycle programmes OPEN", "tag": "FACT" }
       ],
       "note": "In the resected hepatocyte the liver is doing the one thing no other solid organ can: the same cell that detoxifies and secretes has re-entered the cell cycle, divided, and will stop the moment the organ is the right size again. The repair is done by the workers, not by a reserve — and the stop is as precise as the start."
+    },
+    {
+      "id": "apap-overdose",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Trigger: APAP overdose",
+      "settings": [
+        { "label": "Role", "value": "NAPQI depletes glutathione, JNK moves to the mitochondria, the MPT pore opens and ATP stops — the cell dies by necrosis in zone 3, and the sterile inflammation that follows summons regeneration", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "tnf-from-kupffer",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Trigger: TNF-α / FasL from Kupffer cells",
+      "settings": [
+        { "label": "Role", "value": "the death order from the liver's own immune neighbour — FAS/TNF-R1 fire caspase-8, which in this type II cell must cut Bid and open the mitochondria to finish the job", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "iron-overload",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Trigger: iron overload",
+      "settings": [
+        { "label": "Role", "value": "free iron catalyses lipid peroxidation; when glutathione runs low the GPX4 guard fails and the cell dies by ferroptosis — the iron story ending in the death made of iron", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "zone3-hepatocyte-at-risk",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Zone-3 hepatocyte at risk",
+      "settings": [
+        { "label": "Most exposed", "value": "highest CYP2E1, lowest glutathione, lowest oxygen — dies first in almost every injury", "tag": "FACT" },
+        { "label": "Death route", "value": "APAP: NAPQI → JNK → MPT pore → necrosis; FAS: caspase-8 → Bid → mitochondria → caspase-3", "tag": "FACT" },
+        { "label": "Vetoes", "value": "IL-6/STAT3 raising BCL-2 guards; HGF/EGF survival signalling on during the rebuild", "tag": "FACT" },
+        { "label": "Backup exit", "value": "caspase-8 blocked → RIPK1/RIPK3 → MLKL pore → necroptosis, loud and inflammatory", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "death and survival programmes OPEN", "tag": "FACT" }
+      ],
+      "note": "In the zone-3 hepatocyte the decision board is live: the same cell that carries the most CYP2E1 and the least glutathione is the one the Wnt gradient placed nearest the vein. It hears the death order loudest, holds the vetoes thinnest, and if it dies loudly its spill is the signal that starts the rebuild."
     }
   ],
   "edges": [
@@ -1090,6 +1153,15 @@
     { "id": "e-regeneration-after-resection-regeneration", "source": "regeneration-after-resection", "target": "regeneration", "type": "instance_of" },
     { "id": "e-acute-phase-response-regeneration", "source": "acute-phase-response", "target": "regeneration", "type": "sets", "label": "the same IL-6, a different job — priming for division, not alarm" },
     { "id": "e-wnt-beta-catenin-regeneration", "source": "wnt-beta-catenin", "target": "regeneration", "type": "sets", "label": "β-catenin moves to the nucleus within minutes and is required for regeneration" },
-    { "id": "e-regeneration-apap-handling", "source": "regeneration", "target": "apap-handling", "type": "sets", "label": "the recovery half of the APAP injury story — division replaces what NAPQI destroyed" }
+    { "id": "e-regeneration-apap-handling", "source": "regeneration", "target": "apap-handling", "type": "sets", "label": "the recovery half of the APAP injury story — division replaces what NAPQI destroyed" },
+    { "id": "e-apap-overdose-cell-death-survival", "source": "apap-overdose", "target": "cell-death-survival", "type": "activates", "label": "overdose fires the death board \u2014 NAPQI, JNK, MPT pore, necrosis" },
+    { "id": "e-tnf-from-kupffer-cell-death-survival", "source": "tnf-from-kupffer", "target": "cell-death-survival", "type": "activates", "label": "the neighbour's death order \u2014 FAS/TNF-R1 fire caspase-8" },
+    { "id": "e-iron-overload-cell-death-survival", "source": "iron-overload", "target": "cell-death-survival", "type": "activates", "label": "free iron drives ferroptosis when the GPX4 guard fails" },
+    { "id": "e-zone3-hepatocyte-at-risk-cell-death-survival", "source": "zone3-hepatocyte-at-risk", "target": "cell-death-survival", "type": "instance_of" },
+    { "id": "e-apap-handling-cell-death-survival", "source": "apap-handling", "target": "cell-death-survival", "type": "sets", "label": "NAPQI depletes glutathione, JNK opens the mitochondrial pore \u2014 detox failure is a death signal" },
+    { "id": "e-acute-phase-response-cell-death-survival", "source": "acute-phase-response", "target": "cell-death-survival", "type": "sets", "label": "IL-6/STAT3 raises the BCL-2 guards \u2014 the same molecule's third job: survival" },
+    { "id": "e-wnt-beta-catenin-cell-death-survival", "source": "wnt-beta-catenin", "target": "cell-death-survival", "type": "sets", "label": "the zone-writer is the death map \u2014 zone 3 dies first" },
+    { "id": "e-cell-death-survival-regeneration", "source": "cell-death-survival", "target": "regeneration", "type": "sets", "label": "dead hepatocytes trigger the rebuild \u2014 death is where regeneration starts" },
+    { "id": "e-cell-death-survival-iron-handling", "source": "cell-death-survival", "target": "iron-handling", "type": "sets", "label": "the iron valve sets the ferroptosis threshold \u2014 free iron is the rust death's fuel" }
   ]
 }
