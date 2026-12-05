@@ -763,6 +763,28 @@
     { "id": "phase2-transporters", "kind": "part", "parentId": "xenobiotic-sensing", "label": "Phase II + export pumps (UGT/GST/MDR1)", "summary": "the second route: conjugation and P-glycoprotein efflux, switched on by the same receptors" },
     { "id": "induction-clock", "kind": "part", "parentId": "xenobiotic-sensing", "label": "The induction clock", "summary": "days to full effect, persists after withdrawal — slow, unlike inhibition, which is instant" },
     {
+      "id": "regeneration",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Liver regeneration — the rebuild after loss",
+      "summary": "The liver is the only solid organ that rebuilds itself after losing a large part of it — not by regrowing the missing lobes, but by making the surviving hepatocytes divide until the total mass is exactly restored, then stopping on a dime. Three acts: priming makes resting cells competent to divide, growth factors drive them through the cell cycle, and the Hippo pathway senses the restored size and stops the growth.",
+      "settings": [
+        { "label": "The three acts", "value": "Priming (TNF-α/IL-6, β-catenin and Notch to the nucleus in 15–20 min) → Proliferation (HGF/MET + EGF/EGFR, DNA synthesis peaks ~24 h in the rat) → Termination (TGF-β, Hippo/YAP switch off at restored mass)", "tag": "FACT" },
+        { "label": "The clock", "value": "2/3 resection in rodents → mass restored in 7–10 days; humans ~3 months; at rest each hepatocyte divides once or twice a year (180–400 day turnover)", "tag": "FACT" },
+        { "label": "The hepatostat", "value": "growth stops exactly when the liver-to-bodyweight ratio is back at its original value; lose YAP/TAZ and regeneration fails, force YAP on and the liver overgrows", "tag": "FACT" },
+        { "label": "Who divides", "value": "mature hepatocytes replicate themselves — compensatory hyperplasia, not regrown lobes; stem/progenitor cells only take over when hepatocyte division is blocked", "tag": "FACT" },
+        { "label": "The failure mode", "value": "aged, fatty or chronically injured liver regenerates poorly — the injury then heals as fibrosis instead; regeneration and scarring are competing answers to the same injury", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "cell-cycle programmes OPEN in the dividing hepatocyte", "tag": "FACT" }
+      ],
+      "parts": ["priming-phase", "hgf-met-egfr", "cell-cycle-engine", "termination-brake", "zonation-rebuild", "nonparenchymal-wave"]
+    },
+    { "id": "priming-phase", "kind": "part", "parentId": "regeneration", "label": "Priming (TNF-α / IL-6)", "summary": "Kupffer cells sound the alarm: TNF-α and IL-6 switch on STAT3/NF-κB and make quiescent hepatocytes competent to divide (G0 → G1)" },
+    { "id": "hgf-met-egfr", "kind": "part", "parentId": "regeneration", "label": "HGF / MET + EGF / EGFR", "summary": "the drivers: HGF cut free from the matrix by uPA, EGF always in portal blood — receptors activated 30–60 min in, both required" },
+    { "id": "cell-cycle-engine", "kind": "part", "parentId": "regeneration", "label": "The cell-cycle engine", "summary": "cyclin D1 → DNA synthesis, peak ~24 h in the rat; non-parenchymal cells follow 24–48 h later" },
+    { "id": "termination-brake", "kind": "part", "parentId": "regeneration", "label": "The termination brake", "summary": "TGF-β and activin rise late; Hippo senses restored size and switches YAP/TAZ off — growth stops at the original ratio" },
+    { "id": "zonation-rebuild", "kind": "part", "parentId": "regeneration", "label": "Zonation rebuild", "summary": "Wnt/β-catenin re-establishes the zone 1/3 pattern in the new tissue — zones must be rebuilt, not just maintained" },
+    { "id": "nonparenchymal-wave", "kind": "part", "parentId": "regeneration", "label": "The non-parenchymal wave", "summary": "stellate (the HGF source), endothelial and Kupffer cells divide in sequence 24–48 h after the hepatocytes" },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -883,6 +905,47 @@
         { "label": "DNA shape here", "value": "CYP3A4/CYP2B6 programmes OPEN", "tag": "FACT" }
       ],
       "note": "In the rifampicin-induced hepatocyte the liver has rebuilt itself for a chemical it was not built for: CYP3A4 up 2–3 fold in gut and liver, export pumps up, and every co-administered CYP3A4 drug clearing faster. The cost is paid elsewhere — contraceptives fail, transplants reject, HIV drugs lose their grip. Stop the rifampicin and the extra enzyme lingers for days until it is turned over."
+    },
+    {
+      "id": "partial-hepatectomy",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Trigger: partial hepatectomy (2/3 resected)",
+      "settings": [
+        { "label": "Role", "value": "the classic experiment — removing two thirds of the liver; the remnant restores the original mass in 7–10 days in rodents, ~3 months in humans", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "acute-injury",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Trigger: acute injury (APAP, toxin)",
+      "settings": [
+        { "label": "Role", "value": "chemical injury kills hepatocytes and the same rebuild programme replaces them — the recovery half of the APAP story", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "aging-steatosis",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Brake: aged or fatty liver",
+      "settings": [
+        { "label": "Role", "value": "ageing, steatosis and chronic injury blunt priming and slow the rebuild — when the rebuild cannot keep up, the liver heals by scarring instead", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "regeneration-after-resection",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Regeneration in the resected hepatocyte",
+      "settings": [
+        { "label": "Primed", "value": "IL-6/STAT3 ON — the cell is competent to divide", "tag": "FACT" },
+        { "label": "Dividing", "value": "cyclin D1 UP, DNA synthesis running — peak ~24 h in the rat", "tag": "FACT" },
+        { "label": "Stopping", "value": "TGF-β rising, YAP switching off as the liver-to-bodyweight ratio returns to its original value", "tag": "FACT" },
+        { "label": "Zones", "value": "Wnt/β-catenin re-establishing the zone 1/3 pattern in the new tissue", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "cell-cycle programmes OPEN", "tag": "FACT" }
+      ],
+      "note": "In the resected hepatocyte the liver is doing the one thing no other solid organ can: the same cell that detoxifies and secretes has re-entered the cell cycle, divided, and will stop the moment the organ is the right size again. The repair is done by the workers, not by a reserve — and the stop is as precise as the start."
     }
   ],
   "edges": [
@@ -1020,6 +1083,13 @@
     { "id": "e-wnt-beta-catenin-xenobiotic-sensing", "source": "wnt-beta-catenin", "target": "xenobiotic-sensing", "type": "sets", "label": "Wnt writes the pericentral CYP gradient the sensors inherit" },
     { "id": "e-xenobiotic-sensing-bilirubin-handling", "source": "xenobiotic-sensing", "target": "bilirubin-handling", "type": "sets", "label": "PXR/CAR induce UGT1A1 — phenobarbital treats Crigler–Najjar II" },
     { "id": "e-xenobiotic-sensing-heme-synthesis", "source": "xenobiotic-sensing", "target": "heme-synthesis", "type": "sets", "label": "every new CYP needs a heme — induction spends the heme budget" },
-    { "id": "e-xenobiotic-sensing-bile-acid-handling", "source": "xenobiotic-sensing", "target": "bile-acid-handling", "type": "sets", "label": "CYP3A4 hydroxylates toxic bile acids — the detox backstop" }
+    { "id": "e-xenobiotic-sensing-bile-acid-handling", "source": "xenobiotic-sensing", "target": "bile-acid-handling", "type": "sets", "label": "CYP3A4 hydroxylates toxic bile acids — the detox backstop" },
+    { "id": "e-partial-hepatectomy-regeneration", "source": "partial-hepatectomy", "target": "regeneration", "type": "activates", "label": "removing two thirds of the liver fires the rebuild" },
+    { "id": "e-acute-injury-regeneration", "source": "acute-injury", "target": "regeneration", "type": "activates", "label": "chemical injury kills hepatocytes — the same programme replaces them" },
+    { "id": "e-aging-steatosis-regeneration", "source": "aging-steatosis", "target": "regeneration", "type": "inhibits", "label": "aged or fatty liver blunts priming and slows the rebuild" },
+    { "id": "e-regeneration-after-resection-regeneration", "source": "regeneration-after-resection", "target": "regeneration", "type": "instance_of" },
+    { "id": "e-acute-phase-response-regeneration", "source": "acute-phase-response", "target": "regeneration", "type": "sets", "label": "the same IL-6, a different job — priming for division, not alarm" },
+    { "id": "e-wnt-beta-catenin-regeneration", "source": "wnt-beta-catenin", "target": "regeneration", "type": "sets", "label": "β-catenin moves to the nucleus within minutes and is required for regeneration" },
+    { "id": "e-regeneration-apap-handling", "source": "regeneration", "target": "apap-handling", "type": "sets", "label": "the recovery half of the APAP injury story — division replaces what NAPQI destroyed" }
   ]
 }
