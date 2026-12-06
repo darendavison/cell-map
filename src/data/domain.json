@@ -807,6 +807,68 @@
     { "id": "survival-vetoes", "kind": "part", "parentId": "cell-death-survival", "label": "Survival vetoes (NF-κB / AKT / BCL-2)", "summary": "the panel that holds death off: NF-κB writes c-FLIP and IAPs, AKT silences BH3-only proteins, BCL-2/BCL-xL hold BAX/BAK shut — their level is the threshold" },
     { "id": "ferroptosis-route", "kind": "part", "parentId": "cell-death-survival", "label": "Ferroptosis (iron + GPX4)", "summary": "the rust death: iron catalyses runaway lipid peroxidation in the membranes; GPX4, running on glutathione, is the only guard — when it fails, the membranes fail" },
     {
+      "id": "mitochondrion",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "The mitochondrion — the power station with its own genome",
+      "summary": "A captured bacterium living inside every cell, running its own tiny genome and its own protein-making machinery, burning fuel with oxygen to make the cell's spendable energy — and holding the vote on whether the cell lives or dies. Fuel arrives as NADH/FADH2; a chain of four complexes pumps protons across a membrane; the proton pressure spins a turbine that makes ATP. Around that core sit a second genome (maternal, 16,569 letters, carried in hundreds of copies that are not always identical), a shape that constantly fuses and splits, and an energy gauge (AMPK) that reads the ATP level and flips the whole cell between build and conserve.",
+      "settings": [
+        { "label": "The power chain", "value": "complexes I–IV pass electrons down a slope, pumping protons; ATP synthase (complex V) spins on the proton pressure to make ATP. The gradient is the battery — break the dam and fuel burns as heat, not ATP", "tag": "FACT" },
+        { "label": "Its own genome", "value": "mtDNA: 16,569 base pairs, circular, 37 genes (13 proteins + 22 tRNA + 2 rRNA) — all for the power chain. Maternal inheritance only; hundreds to thousands of copies per cell", "tag": "FACT" },
+        { "label": "Heteroplasmy", "value": "the copies are not always identical — a population, not a single genome. Disease appears only when the mutant fraction crosses a tissue-specific threshold, often ~60–80%", "tag": "FACT" },
+        { "label": "Why it kept DNA at all", "value": "endosymbiosis ~1.5 billion years ago; the 13 genes that stayed encode the most water-hating proteins, too hard to import across the membrane — so the organelle kept them on site", "tag": "FACT" },
+        { "label": "Protein import", "value": "~99% of its ~1,000–1,500 proteins are encoded in the nucleus, made in the cytosol, and imported unfolded through TOM/TIM gates, then refolded inside", "tag": "FACT" },
+        { "label": "The energy gauge", "value": "AMPK reads ATP: low ATP → AMPK on → stop building, start scavenging (autophagy, fat burning). mTOR is the counter-switch: plentiful energy → build and grow. Energy is a signal, not just fuel", "tag": "FACT" },
+        { "label": "DNA shape here", "value": "the organelle's own genome is always OPEN — no chromatin packing, no histone spools; a second DNA system with its own rules beside the nucleus", "tag": "FACT" }
+      ],
+      "parts": ["respiratory-chain", "atp-synthase-turbine", "mitochondrial-genome", "protein-import-tom-tim", "fission-fusion", "energy-gauge-ampk"]
+    },
+    { "id": "respiratory-chain", "kind": "part", "parentId": "mitochondrion", "label": "Respiratory chain (complexes I–IV)", "summary": "the waterfalls: complex I takes electrons from NADH, complex II feeds succinate in lower down, complex III passes them on, complex IV hands them to oxygen — each step pumping protons across the inner membrane" },
+    { "id": "atp-synthase-turbine", "kind": "part", "parentId": "mitochondrion", "label": "ATP synthase (complex V) — the turbine", "summary": "protons flowing back through it spin a rotor that joins ADP + phosphate into ATP. The proton gradient is the battery; this is the machine that spends it" },
+    { "id": "mitochondrial-genome", "kind": "part", "parentId": "mitochondrion", "label": "Mitochondrial genome (mtDNA)", "summary": "16,569 letters, 37 genes, maternal inheritance, hundreds of copies per cell that are not always identical (heteroplasmy) — a population genome with a threshold, not a single book" },
+    { "id": "protein-import-tom-tim", "kind": "part", "parentId": "mitochondrion", "label": "Protein import (TOM/TIM)", "summary": "the gates: ~99% of mitochondrial proteins are made in the cytosol from nuclear genes, threaded unfolded through TOM (outer) and TIM (inner) and refolded inside — the nucleus writes most of the staff list" },
+    { "id": "fission-fusion", "kind": "part", "parentId": "mitochondrion", "label": "Fission & fusion (DRP1 / MFN1-2 / OPA1)", "summary": "the shape machinery: fused networks share contents and dilute mutant mtDNA; fragmented pieces are isolated and eaten. Networked when fed and calm, fragmented when stressed or clearing damage" },
+    { "id": "energy-gauge-ampk", "kind": "part", "parentId": "mitochondrion", "label": "Energy gauge (AMPK / mTOR)", "summary": "the throttle: AMPK reads ATP and flips the cell between build and conserve; mTOR is the counter-switch. An energy problem is never just an energy problem — it is a different cell state" },
+    {
+      "id": "fuel-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: fuel — NADH/FADH2 from sugar and fat breakdown",
+      "settings": [
+        { "label": "Role", "value": "glycolysis, the Krebs cycle and β-oxidation hand the chain its electron carriers; the chain's speed is set by how much fuel arrives", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "nuclear-protein-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: nuclear-encoded proteins for import",
+      "settings": [
+        { "label": "Role", "value": "the nucleus writes ~99% of the mitochondrion's proteins; they arrive unfolded and are threaded through TOM/TIM — a broken import gate starves the organelle even with a perfect genome", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "drug-load",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: drugs that hit the mitochondrion",
+      "settings": [
+        { "label": "Role", "value": "metformin mildly inhibits complex I; aminoglycosides can hit the mitochondrial ribosome (m.1555A>G carriers go deaf on normal doses); NAPQI from APAP opens the MPT pore — three drugs, three different attacks on one organelle", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "mitochondrion-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Resting mitochondrion",
+      "settings": [
+        { "label": "Power chain", "value": "running — fuel in, protons pumped, ATP out", "tag": "FACT" },
+        { "label": "Shape", "value": "networked — fused, sharing contents, diluting mutant mtDNA", "tag": "FACT" },
+        { "label": "Energy gauge", "value": "quiet — ATP plentiful, AMPK off, mTOR free to build", "tag": "FACT" },
+        { "label": "Genome", "value": "mostly wild-type copies; mutant fraction below threshold", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -1162,6 +1224,17 @@
     { "id": "e-acute-phase-response-cell-death-survival", "source": "acute-phase-response", "target": "cell-death-survival", "type": "sets", "label": "IL-6/STAT3 raises the BCL-2 guards \u2014 the same molecule's third job: survival" },
     { "id": "e-wnt-beta-catenin-cell-death-survival", "source": "wnt-beta-catenin", "target": "cell-death-survival", "type": "sets", "label": "the zone-writer is the death map \u2014 zone 3 dies first" },
     { "id": "e-cell-death-survival-regeneration", "source": "cell-death-survival", "target": "regeneration", "type": "sets", "label": "dead hepatocytes trigger the rebuild \u2014 death is where regeneration starts" },
-    { "id": "e-cell-death-survival-iron-handling", "source": "cell-death-survival", "target": "iron-handling", "type": "sets", "label": "the iron valve sets the ferroptosis threshold \u2014 free iron is the rust death's fuel" }
+    { "id": "e-cell-death-survival-iron-handling", "source": "cell-death-survival", "target": "iron-handling", "type": "sets", "label": "the iron valve sets the ferroptosis threshold \u2014 free iron is the rust death's fuel" },
+    { "id": "e-fuel-supply-mitochondrion", "source": "fuel-supply", "target": "mitochondrion", "type": "activates", "label": "fuel (NADH/FADH2) from sugar and fat breakdown feeds the chain" },
+    { "id": "e-nuclear-protein-supply-mitochondrion", "source": "nuclear-protein-supply", "target": "mitochondrion", "type": "activates", "label": "the nucleus writes ~99% of the organelle's proteins \u2014 they arrive unfolded through TOM/TIM" },
+    { "id": "e-drug-load-mitochondrion", "source": "drug-load", "target": "mitochondrion", "type": "inhibits", "label": "metformin (complex I), aminoglycosides (ribosome), NAPQI (MPT pore) \u2014 three drugs, three attacks on one organelle" },
+    { "id": "e-mitochondrion-heme-synthesis", "source": "mitochondrion", "target": "heme-synthesis", "type": "sets", "label": "heme synthesis starts and ends here \u2014 ALAS in the matrix, FECH inserts iron" },
+    { "id": "e-mitochondrion-cell-death-survival", "source": "mitochondrion", "target": "cell-death-survival", "type": "sets", "label": "the mitochondrion holds the death vote \u2014 cytochrome c, Smac, the MPT pore" },
+    { "id": "e-mitochondrion-iron-handling", "source": "mitochondrion", "target": "iron-handling", "type": "sets", "label": "mitoferrin is the iron river's last mile \u2014 and iron overload here is ferroptosis fuel" },
+    { "id": "e-apap-handling-mitochondrion", "source": "apap-handling", "target": "mitochondrion", "type": "sets", "label": "NAPQI \u2192 JNK \u2192 MPT pore \u2192 ATP stops \u2014 detox failure is a death signal, through this organelle" },
+    { "id": "e-mitochondrion-glucose-glycogen", "source": "mitochondrion", "target": "glucose-glycogen", "type": "sets", "label": "AMPK reads ATP and flips the battery between store and release" },
+    { "id": "e-mitochondrion-lipid-handling", "source": "mitochondrion", "target": "lipid-handling", "type": "sets", "label": "fat burning runs inside the mitochondrion \u2014 \u03b2-oxidation and ketone production" },
+    { "id": "e-mitochondrion-xenobiotic-sensing", "source": "mitochondrion", "target": "xenobiotic-sensing", "type": "sets", "label": "every induced CYP is a heme protein \u2014 induction raises this organelle's heme demand" },
+    { "id": "e-mitochondrion-resting-mitochondrion", "source": "mitochondrion-resting", "target": "mitochondrion", "type": "instance_of" }
   ]
 }
