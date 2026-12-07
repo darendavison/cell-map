@@ -869,6 +869,59 @@
       ]
     },
     {
+      "id": "cyp-catalytic-cycle",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "The CYP catalytic cycle — one machine, fifty-seven engines",
+      "summary": "Every cytochrome P450 in the body — all 57 of them — is the same machine wearing a different pocket: a single heme iron that takes two electrons from NADPH, splits one molecule of oxygen, and sticks the surviving oxygen atom into whatever substrate is sitting in front of it. Substrate binds, POR delivers the first electron, oxygen binds, a second electron arrives, the O–O bond is cut, and the iron becomes Compound I (FeIV=O) — the most aggressive oxidant the cell keeps on a leash — which hydroxylates the substrate. One oxygen atom ends up in the product, the other in water. But the loop leaks at three points, spilling superoxide and hydrogen peroxide instead of doing chemistry — the price of running a controlled explosion in the membrane, and why the busiest detox machine is also a steady source of oxidative stress.",
+      "settings": [
+        { "label": "The cycle", "value": "substrate binds (water off, iron flips high-spin) → first electron from POR (FeIII → FeII) → O2 binds → second electron (POR or cytochrome b5) → Compound 0 → O–O cleavage → Compound I (FeIV=O + porphyrin radical) → hydrogen abstraction → oxygen rebound → product out, water rebinds", "tag": "FACT" },
+        { "label": "The net reaction", "value": "RH + O2 + NADPH + H+ → ROH + H2O + NADP+ — one oxygen atom into the product, one into water; two electrons, delivered one at a time by POR", "tag": "FACT" },
+        { "label": "Why every CYP needs heme", "value": "the iron at the centre of the heme is the whole machine — the proximal cysteine thiolate pushes electrons hard enough to cut the O–O bond and stabilise Compound I. No heme, no cycle: the apo-enzyme without heme is an empty socket", "tag": "FACT" },
+        { "label": "The leak", "value": "three collapse points spill superoxide (oxy-ferrous), H2O2 (Compound 0) and water (Compound I oxidase pathway) instead of product — a large fraction of CYP3A4's NADPH is wasted this way, even with no substrate bound", "tag": "FACT" },
+        { "label": "The workforce", "value": "57 functional CYP genes; six enzymes (3A4, 2C9, 2C19, 2D6, 1A2, 2B6) do most drug metabolism — CYP3A4 alone ~half of all drugs, CYP2D6 ~20–25% and polymorphic", "tag": "FACT" },
+        { "label": "Induction vs destruction", "value": "induction (AhR/PXR/CAR) builds a bigger workforce over days; mechanism-based inhibition (grapefruit furanocoumarins) destroys the enzyme — recovery needs new protein, ~50% back in 24 h, full in ~72 h", "tag": "FACT" },
+        { "label": "The double edge", "value": "the same cycle detoxifies and toxifies — it clears most drugs, but it also turns APAP into NAPQI and benzo[a]pyrene into a DNA-binding epoxide", "tag": "FACT" }
+      ],
+      "parts": ["substrate-binding-step", "first-electron-por", "oxygen-binding-second-electron", "compound-i", "oxygen-insertion-release", "uncoupling-leak"]
+    },
+    { "id": "substrate-binding-step", "kind": "part", "parentId": "cyp-catalytic-cycle", "label": "Step 1 — substrate binds, iron arms", "summary": "the substrate enters the pocket and pushes water off the resting ferric iron; the iron flips low-spin to high-spin, which makes it easier to reduce — binding arms the machine" },
+    { "id": "first-electron-por", "kind": "part", "parentId": "cyp-catalytic-cycle", "label": "Step 2 — first electron from POR", "summary": "NADPH–cytochrome P450 reductase (POR) hands the first electron over: FeIII → FeII. One POR serves many CYPs — the shared plug socket for every engine" },
+    { "id": "oxygen-binding-second-electron", "kind": "part", "parentId": "cyp-catalytic-cycle", "label": "Steps 3–5 — O2 binds, second electron, Compound 0", "summary": "oxygen binds the ferrous iron, then POR — or cytochrome b5 — delivers the second electron; a proton makes the ferric hydroperoxo form, Compound 0" },
+    { "id": "compound-i", "kind": "part", "parentId": "cyp-catalytic-cycle", "label": "Step 6 — Compound I (FeIV=O)", "summary": "a second proton cuts the O–O bond; one oxygen leaves as water and what remains is Compound I — a ferryl-oxo iron with a porphyrin radical, the cycle's cutting tool" },
+    { "id": "oxygen-insertion-release", "kind": "part", "parentId": "cyp-catalytic-cycle", "label": "Steps 7–9 — abstraction, rebound, release", "summary": "Compound I pulls a hydrogen off the substrate, the hydroxyl rebounds onto the carbon radical, the product leaves and water rebinds — the cycle resets" },
+    { "id": "uncoupling-leak", "kind": "part", "parentId": "cyp-catalytic-cycle", "label": "The leak — superoxide & H2O2", "summary": "the cycle collapses at three points without doing chemistry: superoxide from the oxy-ferrous form, H2O2 from Compound 0, water from Compound I — the cost of the cycle, and a steady source of oxidative stress" },
+    {
+      "id": "cyp-substrate-load",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: drugs and xenobiotics to oxidise",
+      "settings": [
+        { "label": "Role", "value": "every drug, pollutant and plant chemical arriving in portal blood that fits a CYP pocket — the workload the cycle turns over, one substrate at a time", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "nadph-supply",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: NADPH from the pentose phosphate pathway",
+      "settings": [
+        { "label": "Role", "value": "each turn of the cycle spends one NADPH, made mostly off glucose-6-phosphate — the same NADPH glutathione needs to mop up the leak, so detox and antioxidant defence compete for one currency", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "cyp-cycle-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "CYP cycle in the resting hepatocyte",
+      "settings": [
+        { "label": "Cycle", "value": "turning — substrates in, products out, one NADPH per turn", "tag": "FACT" },
+        { "label": "Leak", "value": "running at baseline — superoxide and H2O2 within glutathione's capacity", "tag": "FACT" },
+        { "label": "Workforce", "value": "CYP3A4 dominant, CYP2E1 concentrated in zone 3", "tag": "FACT" },
+        { "label": "Heme", "value": "loaded — every CYP carrying its iron socket", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -1235,6 +1288,18 @@
     { "id": "e-mitochondrion-glucose-glycogen", "source": "mitochondrion", "target": "glucose-glycogen", "type": "sets", "label": "AMPK reads ATP and flips the battery between store and release" },
     { "id": "e-mitochondrion-lipid-handling", "source": "mitochondrion", "target": "lipid-handling", "type": "sets", "label": "fat burning runs inside the mitochondrion \u2014 \u03b2-oxidation and ketone production" },
     { "id": "e-mitochondrion-xenobiotic-sensing", "source": "mitochondrion", "target": "xenobiotic-sensing", "type": "sets", "label": "every induced CYP is a heme protein \u2014 induction raises this organelle's heme demand" },
-    { "id": "e-mitochondrion-resting-mitochondrion", "source": "mitochondrion-resting", "target": "mitochondrion", "type": "instance_of" }
+    { "id": "e-mitochondrion-resting-mitochondrion", "source": "mitochondrion-resting", "target": "mitochondrion", "type": "instance_of" },
+    { "id": "e-cyp-substrate-load-cyp-catalytic-cycle", "source": "cyp-substrate-load", "target": "cyp-catalytic-cycle", "type": "activates", "label": "drugs and xenobiotics arriving in portal blood are the cycle's workload" },
+    { "id": "e-nadph-supply-cyp-catalytic-cycle", "source": "nadph-supply", "target": "cyp-catalytic-cycle", "type": "activates", "label": "one NADPH per turn, from the pentose phosphate pathway off glucose" },
+    { "id": "e-heme-synthesis-cyp-catalytic-cycle", "source": "heme-synthesis", "target": "cyp-catalytic-cycle", "type": "sets", "label": "every CYP needs one heme — no heme, no cycle" },
+    { "id": "e-xenobiotic-sensing-cyp-catalytic-cycle", "source": "xenobiotic-sensing", "target": "cyp-catalytic-cycle", "type": "sets", "label": "AhR/PXR/CAR rebuild this workforce — induction is transcription of this machine's parts" },
+    { "id": "e-wnt-beta-catenin-cyp-catalytic-cycle", "source": "wnt-beta-catenin", "target": "cyp-catalytic-cycle", "type": "sets", "label": "Wnt writes the pericentral CYP gradient — CYP2E1 and CYP1A2 sit in zone 3" },
+    { "id": "e-hif-oxygen-sensing-cyp-catalytic-cycle", "source": "hif-oxygen-sensing", "target": "cyp-catalytic-cycle", "type": "sets", "label": "O2 is the cycle's second substrate — hypoxia throttles it at step 3" },
+    { "id": "e-cyp-catalytic-cycle-apap-handling", "source": "cyp-catalytic-cycle", "target": "apap-handling", "type": "activates", "label": "CYP2E1 turns 5–10% of APAP into NAPQI — the side channel is the poison route" },
+    { "id": "e-cyp-catalytic-cycle-cell-death-survival", "source": "cyp-catalytic-cycle", "target": "cell-death-survival", "type": "sets", "label": "the leak's superoxide and H2O2 feed oxidative stress — and NAPQI's JNK route is a direct line to necrosis" },
+    { "id": "e-cyp-catalytic-cycle-glucose-glycogen", "source": "cyp-catalytic-cycle", "target": "glucose-glycogen", "type": "sets", "label": "each turn spends NADPH — detox and glutathione compete for the same currency" },
+    { "id": "e-cyp-catalytic-cycle-mitochondrion", "source": "cyp-catalytic-cycle", "target": "mitochondrion", "type": "sets", "label": "the leak's ROS lands on the power station — the mitochondrion absorbs the cycle's exhaust" },
+    { "id": "e-grapefruit-juice-cyp-catalytic-cycle", "source": "grapefruit-juice", "target": "cyp-catalytic-cycle", "type": "inhibits", "label": "furanocoumarins destroy the enzyme — it must be rebuilt, not just unblocked (~50% back in 24 h, full in ~72 h)" },
+    { "id": "e-cyp-cycle-resting-cyp-catalytic-cycle", "source": "cyp-cycle-resting", "target": "cyp-catalytic-cycle", "type": "instance_of" }
   ]
 }
