@@ -975,6 +975,51 @@
       ]
     },
     {
+      "id": "ferritin-cage",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "Ferritin — the iron warehouse, and the tap that empties it",
+      "summary": "Ferritin is the cell's iron warehouse: a hollow protein cage of 24 subunits, about 12 nm across, that locks dangerous free iron away as a safe rust-like mineral and hands it back, cage by cage, through a dedicated delivery service — ferritinophagy — that carries whole cages to the lysosome for demolition. The heavy-chain subunits (FTH1) oxidise Fe²⁺ to Fe³⁺ as it arrives, which is what makes the iron safe; the light-chain subunits (FTL) help the mineral core grow. Iron comes out only when the cage is demolished: the receptor NCOA4 grabs a cage, an autophagosome carries it to the lysosome, the acid and enzymes take it apart, and the iron is shipped back out through lysosomal exporters (DMT1 in the hepatocyte). The tap is self-closing — when iron is plentiful, NCOA4 itself is destroyed by HERC2, so no more cages are delivered. Open the tap too far and the released iron feeds the Fenton reaction, lipid peroxidation and ferroptosis.",
+      "settings": [
+        { "label": "The cage", "value": "24 subunits in 4-3-2 symmetry, ~480 kDa, outer diameter ~12 nm, inner cavity ~8 nm; 8 hydrophilic three-fold pores are the doors iron enters and leaves through; up to ~4,500 iron atoms per cage as ferrihydrite mineral", "tag": "FACT" },
+        { "label": "The two bricks", "value": "FTH1 (~21 kDa) carries the di-iron ferroxidase centre that oxidises Fe²⁺ to Fe³⁺ — the detoxification step; FTL (~19 kDa) has no ferroxidase activity but nucleates the mineral core and stabilises the cage; liver and spleen ferritin is L-rich (long-term store), heart and red-cell ferritin is H-rich (fast turnover)", "tag": "FACT" },
+        { "label": "Loading", "value": "Fe²⁺ enters through the three-fold pores, is oxidised by FTH1 (4 Fe²⁺ + 4 H⁺ + O₂ → 4 Fe³⁺ + 2 H₂O), and is laid down as ferrihydrite; the oxidation is what makes the iron safe — free Fe²⁺ plus H₂O₂ is the Fenton reaction", "tag": "FACT" },
+        { "label": "The crew", "value": "NCOA4 binds FTH1 (a key surface arginine) and delivers the cage to the autophagosome and on to the lysosome; HERC2 ubiquitinates NCOA4 when iron is high and sends it to the proteasome — less NCOA4, less ferritinophagy, the tap closes", "tag": "FACT" },
+        { "label": "Demolition and exit", "value": "the lysosome digests the cage, the ferrihydrite core dissolves in the lysosomal fluid, and Fe²⁺ leaves through DMT1 in hepatocytes (NRAMP1 in macrophages, TRPML1 and ZIP8/14 in parallel) into the cytosol's labile iron pool", "tag": "FACT" },
+        { "label": "The other exit", "value": "when ferroportin exports iron from the cell, iron leaves ferritin in the cytosol first and the empty cage is then degraded by the proteasome — the lysosome feeds the cell's own needs, the proteasome follows export", "tag": "FACT" },
+        { "label": "The overshoot", "value": "ferritinophagy run too hard expands the labile iron pool past GPX4's guard — Fenton chemistry, lipid peroxidation, ferroptosis; NCOA4 loss protects against erastin/RSL3 ferroptosis, overexpression sensitises", "tag": "FACT" },
+        { "label": "What is not measured", "value": "typical iron load per cage in a living hepatocyte; per-cage ferritinophagy rate in the resting hepatocyte; which lysosomal exporter dominates in the hepatocyte", "tag": "UNKNOWN" }
+      ],
+      "parts": ["fth1-ferroxidase", "ftl-nucleator", "ncoa4-crew", "ferritinophagy-route", "lysosomal-iron-exit", "serum-ferritin-marker"]
+    },
+    { "id": "fth1-ferroxidase", "kind": "part", "parentId": "ferritin-cage", "label": "FTH1 — the heavy chain, the furnace", "summary": "each H subunit carries a di-iron ferroxidase centre that oxidises Fe²⁺ to Fe³⁺ as it arrives — the step that makes iron storable and safe; H-rich ferritin (heart, red cells) oxidises fast and turns over fast" },
+    { "id": "ftl-nucleator", "kind": "part", "parentId": "ferritin-cage", "label": "FTL — the light chain, the scaffolding", "summary": "no ferroxidase activity; its cavity-facing carboxyl residues help Fe³⁺ nucleate into the ferrihydrite mineral core and stabilise the cage; L-rich ferritin (liver, spleen) is the long-term store — and the chain whose mutation breaks the cage in neuroferritinopathy" },
+    { "id": "ncoa4-crew", "kind": "part", "parentId": "ferritin-cage", "label": "NCOA4 + HERC2 — the crew and its foreman", "summary": "NCOA4 is the selective cargo receptor that binds FTH1 and delivers the cage to the autophagosome; HERC2 is the brake — when iron is high it ubiquitinates NCOA4 and sends it to the proteasome, so the tap closes; when iron is low it lets go and deliveries resume" },
+    { "id": "ferritinophagy-route", "kind": "part", "parentId": "ferritin-cage", "label": "Ferritinophagy — the demolition run", "summary": "NCOA4-bound ferritin is engulfed by the autophagosome, which fuses with the lysosome; acid and cathepsins digest the cage and the mineral core dissolves — the only regulated route that turns stored iron back into usable iron" },
+    { "id": "lysosomal-iron-exit", "kind": "part", "parentId": "ferritin-cage", "label": "The lysosomal exit — DMT1 and friends", "summary": "the released Fe²⁺ leaves the lysosome through DMT1 in hepatocytes (hepatocyte DMT1 knockout blocks hepatic iron release without blocking ferritin degradation); NRAMP1 does the job in macrophages, TRPML1 and ZIP8/14 in parallel — which exporter dominates in the hepatocyte is not fully mapped" },
+    { "id": "serum-ferritin-marker", "kind": "part", "parentId": "ferritin-cage", "label": "Serum ferritin — the marker that lies", "summary": "the clinic's first-line iron-store gauge, mostly iron-poor ferritin secreted by macrophages and hepatocytes — but also a positive acute-phase reactant: IL-6 switches it on regardless of iron, so a normal or high value does not exclude deficiency in inflammation; low ferritin (<30 µg/L) is close to diagnostic of deficiency; TSAT <20% is the companion check" },
+    {
+      "id": "low-iron-signal",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: iron running low — the signal that opens the tap",
+      "settings": [
+        { "label": "Role", "value": "iron low → HERC2 releases NCOA4 → NCOA4 survives, binds FTH1 and delivers cages to the lysosome; iron high → HERC2 ubiquitinates NCOA4 → proteasome destroys it → the tap closes", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "ferritin-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Ferritin in the resting hepatocyte",
+      "settings": [
+        { "label": "Warehouse", "value": "cages loaded and holding — L-rich, the liver's share of the body's ~1 g of stored iron", "tag": "ESTIMATE" },
+        { "label": "Tap", "value": "closed in the fed, iron-replete state — HERC2 keeping NCOA4 low, few cages delivered", "tag": "FACT" },
+        { "label": "Iron out", "value": "trickling to mitochondria for heme synthesis via mitoferrin, and to iron-dependent enzymes", "tag": "FACT" },
+        { "label": "Marker", "value": "serum ferritin tracking stores — unless inflammation is present, when it rises regardless of iron", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -1366,6 +1411,13 @@
     { "id": "e-lysosome-mitochondrion", "source": "lysosome", "target": "mitochondrion", "type": "sets", "label": "mitophagy ends here — PINK1/Parkin-tagged mitochondria are delivered for digestion" },
     { "id": "e-lysosome-cell-death-survival", "source": "lysosome", "target": "cell-death-survival", "type": "sets", "label": "LMP spills cathepsins into the cytosol — limited leak gives apoptosis, massive breakdown gives necrosis" },
     { "id": "e-lysosome-apap-handling", "source": "lysosome", "target": "apap-handling", "type": "sets", "label": "autophagy clears the wreckage of injured hepatocytes — and if the injury permeabilises lysosomes, LMP amplifies the death" },
-    { "id": "e-lysosome-resting-lysosome", "source": "lysosome-resting", "target": "lysosome", "type": "instance_of" }
+    { "id": "e-lysosome-resting-lysosome", "source": "lysosome-resting", "target": "lysosome", "type": "instance_of" },
+    { "id": "e-ferritin-ferritin-cage", "source": "ferritin", "target": "ferritin-cage", "type": "sets", "label": "the warehouse, opened up — this board is the cage itself, its crew and its tap" },
+    { "id": "e-low-iron-signal-ferritin-cage", "source": "low-iron-signal", "target": "ferritin-cage", "type": "activates", "label": "iron low → HERC2 releases NCOA4 → cages delivered to the lysosome; iron high → NCOA4 destroyed, the tap closes" },
+    { "id": "e-ferritin-cage-iron-handling", "source": "ferritin-cage", "target": "iron-handling", "type": "sets", "label": "the warehouse inside the supply chain — hepcidin/ferroportin decide whether iron leaves the cell, this cage decides whether iron is available inside it" },
+    { "id": "e-ferritin-cage-lysosome", "source": "ferritin-cage", "target": "lysosome", "type": "sets", "label": "ferritinophagy: NCOA4 delivers the cage here for demolition — the cage is digested, the mineral dissolves, iron is released" },
+    { "id": "e-ferritin-cage-heme-synthesis", "source": "ferritin-cage", "target": "heme-synthesis", "type": "sets", "label": "released iron feeds mitochondrial heme synthesis via mitoferrin — the cage's biggest customer in the liver" },
+    { "id": "e-ferritin-cage-ferroptosis-route", "source": "ferritin-cage", "target": "ferroptosis-route", "type": "sets", "label": "ferritinophagy run too hard expands the labile iron pool past GPX4's guard — Fenton, lipid peroxidation, ferroptosis" },
+    { "id": "e-ferritin-resting-ferritin-cage", "source": "ferritin-resting", "target": "ferritin-cage", "type": "instance_of" }
   ]
 }
