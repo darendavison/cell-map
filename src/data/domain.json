@@ -922,6 +922,59 @@
       ]
     },
     {
+      "id": "lysosome",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "The lysosome — the cell's stomach, recycling plant, and nutrient sensor",
+      "summary": "The lysosome is the cell's stomach: a single-membrane bag of acid, pH ~4.5–5.0, holding more than sixty digestive enzymes that break down everything the cell eats, engulfs, or wears out. The acid is kept by the V-ATPase proton pump, the membrane is armoured by the sugar-coated LAMP1/LAMP2 proteins, and cargo arrives by five routes — endocytosis, phagocytosis, macroautophagy, chaperone-mediated autophagy, and selective autophagy. What comes out is raw material: amino acids, sugars, fatty acids, cholesterol, and iron. And the same bag is the cell's nutrient sensor: mTORC1 only switches on from its surface, and when food runs out TFEB goes to the nucleus and orders more lysosomes built. Break the bag and the enzymes spill into the cell and push it toward death.",
+      "settings": [
+        { "label": "The acid", "value": "lumen pH ~4.5–5.0 against cytosol ~7.2, kept by the V-ATPase proton pump burning ATP; the acid switches the enzymes on and is the safety catch — leaked enzymes hit neutral cytosol and mostly switch off", "tag": "FACT" },
+        { "label": "The armour", "value": "LAMP1 and LAMP2, heavily glycosylated membrane proteins whose sugar coat lines the inner face and shields the bilayer from the enzymes it encloses; LAMP2A is also the door for chaperone-mediated autophagy", "tag": "FACT" },
+        { "label": "The enzymes", "value": "more than 60 acid hydrolases — cathepsin proteases, lipases, glycosidases, nucleases, phosphatases, sulfatases — made in the ER, tagged with mannose-6-phosphate in the Golgi, and switched on by the acid", "tag": "FACT" },
+        { "label": "The delivery routes", "value": "endocytosis and phagocytosis from outside; macroautophagy (bulk cytoplasm and organelles); chaperone-mediated autophagy (single proteins by a KFERQ postcode through LAMP2A); selective autophagy — NCOA4 delivers ferritin, PINK1/Parkin deliver damaged mitochondria", "tag": "FACT" },
+        { "label": "The seesaw", "value": "fed: amino acids in the lumen are sensed inside-out via V-ATPase–Ragulator–Rag, mTORC1 is recruited to the surface and switched on by Rheb, autophagy and TFEB are off. Starved: mTORC1 leaves, TFEB is dephosphorylated, moves to the nucleus and orders more lysosomes through the CLEAR network (motif GTCACGTGAC)", "tag": "FACT" },
+        { "label": "The three handoffs", "value": "ferritinophagy releases iron (NCOA4 delivers the ferritin cage); acid α-glucosidase clears lysosomal glycogen (lose it → Pompe); lysosomal acid lipase frees LDL cholesterol and NPC2 hands it to NPC1 for export (lose either → Niemann-Pick type C)", "tag": "FACT" },
+        { "label": "The panic button", "value": "lysosomal membrane permeabilisation spills cathepsins into the cytosol — a limited leak gives apoptosis, a massive breakdown gives necrosis; ROS, iron/Fenton chemistry, sphingosine and calpain cutting LAMP2 are the triggers", "tag": "FACT" }
+      ],
+      "parts": ["v-atpase-acid-pump", "lamp-armour", "acid-hydrolases", "delivery-routes", "mtorc1-tfeb-seesaw", "lysosomal-membrane-permeabilisation"]
+    },
+    { "id": "v-atpase-acid-pump", "kind": "part", "parentId": "lysosome", "label": "V-ATPase — the acid pump", "summary": "a multi-subunit rotary proton pump that burns ATP to push protons into the lumen, holding pH ~4.5–5.0; it also talks to Ragulator, so it doubles as part of the nutrient sensor" },
+    { "id": "lamp-armour", "kind": "part", "parentId": "lysosome", "label": "LAMP1 / LAMP2 — the armour", "summary": "heavily glycosylated membrane proteins whose sugar coat lines the inner face and shields the bilayer from the enzymes it encloses; LAMP2A is the door for chaperone-mediated autophagy" },
+    { "id": "acid-hydrolases", "kind": "part", "parentId": "lysosome", "label": "The acid hydrolases — 60+ enzymes", "summary": "cathepsins (proteins), lipases (fats), glycosidases (sugars), nucleases, phosphatases, sulfatases — every kind of bond has a cutter, and all of them only work in acid" },
+    { "id": "delivery-routes", "kind": "part", "parentId": "lysosome", "label": "The five delivery routes", "summary": "endocytosis and phagocytosis from outside; macroautophagy in bulk; chaperone-mediated autophagy one protein at a time by a KFERQ postcode; selective autophagy — NCOA4 for ferritin, PINK1/Parkin for damaged mitochondria" },
+    { "id": "mtorc1-tfeb-seesaw", "kind": "part", "parentId": "lysosome", "label": "mTORC1–TFEB — the seesaw", "summary": "fed: mTORC1 sits on the surface, reads luminal amino acids and says grow; starved: TFEB goes to the nucleus and orders more lysosomes through the CLEAR network — the same bag digests the cargo and decides grow vs recycle" },
+    { "id": "lysosomal-membrane-permeabilisation", "kind": "part", "parentId": "lysosome", "label": "LMP — the panic button", "summary": "if the single membrane is breached, cathepsins spill into the cytosol and become executioners: a limited leak gives apoptosis, a massive breakdown gives necrosis" },
+    {
+      "id": "lysosome-cargo-load",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: cargo arriving for digestion",
+      "settings": [
+        { "label": "Role", "value": "everything the lysosome is asked to digest — LDL particles and receptors from endocytosis, bacteria and debris from phagocytosis, cytoplasm and worn-out organelles from autophagy", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "nutrient-status",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: fed or starved — the nutrient signal",
+      "settings": [
+        { "label": "Role", "value": "amino-acid availability, read inside the lysosomal lumen: food here switches mTORC1 on and TFEB off; starvation flips the seesaw — mTORC1 off, TFEB to the nucleus, more lysosomes built", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "lysosome-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "Lysosome in the resting hepatocyte",
+      "settings": [
+        { "label": "Acid", "value": "holding pH ~4.5–5.0 — V-ATPase pumping, TMEM175 venting", "tag": "FACT" },
+        { "label": "Digestion", "value": "turning — cargo in, amino acids, sugars, cholesterol and iron out", "tag": "FACT" },
+        { "label": "Seesaw", "value": "fed state: mTORC1 on the surface, TFEB held in the cytosol", "tag": "FACT" },
+        { "label": "Membrane", "value": "intact — LAMP armour holding, cathepsins inside", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -1300,6 +1353,19 @@
     { "id": "e-cyp-catalytic-cycle-glucose-glycogen", "source": "cyp-catalytic-cycle", "target": "glucose-glycogen", "type": "sets", "label": "each turn spends NADPH — detox and glutathione compete for the same currency" },
     { "id": "e-cyp-catalytic-cycle-mitochondrion", "source": "cyp-catalytic-cycle", "target": "mitochondrion", "type": "sets", "label": "the leak's ROS lands on the power station — the mitochondrion absorbs the cycle's exhaust" },
     { "id": "e-grapefruit-juice-cyp-catalytic-cycle", "source": "grapefruit-juice", "target": "cyp-catalytic-cycle", "type": "inhibits", "label": "furanocoumarins destroy the enzyme — it must be rebuilt, not just unblocked (~50% back in 24 h, full in ~72 h)" },
-    { "id": "e-cyp-cycle-resting-cyp-catalytic-cycle", "source": "cyp-cycle-resting", "target": "cyp-catalytic-cycle", "type": "instance_of" }
+    { "id": "e-cyp-cycle-resting-cyp-catalytic-cycle", "source": "cyp-cycle-resting", "target": "cyp-catalytic-cycle", "type": "instance_of" },
+    { "id": "e-lysosome-cargo-load-lysosome", "source": "lysosome-cargo-load", "target": "lysosome", "type": "activates", "label": "LDL, receptors, debris and worn-out organelles arrive for digestion" },
+    { "id": "e-nutrient-status-lysosome", "source": "nutrient-status", "target": "lysosome", "type": "sets", "label": "fed or starved flips the mTORC1–TFEB seesaw — grow, or build more lysosomes" },
+    { "id": "e-amino-acid-supply-lysosome", "source": "amino-acid-supply", "target": "lysosome", "type": "sets", "label": "amino acids in the lumen are read inside-out — food here switches mTORC1 on and TFEB off" },
+    { "id": "e-cyp-catalytic-cycle-lysosome", "source": "cyp-catalytic-cycle", "target": "lysosome", "type": "sets", "label": "destroyed CYPs end up here — mechanism-based inhibition marks the enzyme for disposal" },
+    { "id": "e-lysosome-ferritin", "source": "lysosome", "target": "ferritin", "type": "sets", "label": "ferritinophagy: NCOA4 delivers the ferritin cage here and the cage is digested" },
+    { "id": "e-lysosome-iron-handling", "source": "lysosome", "target": "iron-handling", "type": "sets", "label": "the iron tap — ferritin digested here releases iron for use, including heme synthesis" },
+    { "id": "e-lysosome-glucose-glycogen", "source": "lysosome", "target": "glucose-glycogen", "type": "sets", "label": "acid α-glucosidase clears lysosomal glycogen — lose it and glycogen piles up (Pompe)" },
+    { "id": "e-lysosome-lipid-handling", "source": "lysosome", "target": "lipid-handling", "type": "sets", "label": "acid lipase frees LDL cholesterol and NPC2 hands it to NPC1 for export — lose either and cholesterol piles up (Niemann-Pick C)" },
+    { "id": "e-lysosome-heme-synthesis", "source": "lysosome", "target": "heme-synthesis", "type": "sets", "label": "ferritinophagy-released iron feeds mitochondrial heme synthesis — no lysosome, no iron release" },
+    { "id": "e-lysosome-mitochondrion", "source": "lysosome", "target": "mitochondrion", "type": "sets", "label": "mitophagy ends here — PINK1/Parkin-tagged mitochondria are delivered for digestion" },
+    { "id": "e-lysosome-cell-death-survival", "source": "lysosome", "target": "cell-death-survival", "type": "sets", "label": "LMP spills cathepsins into the cytosol — limited leak gives apoptosis, massive breakdown gives necrosis" },
+    { "id": "e-lysosome-apap-handling", "source": "lysosome", "target": "apap-handling", "type": "sets", "label": "autophagy clears the wreckage of injured hepatocytes — and if the injury permeabilises lysosomes, LMP amplifies the death" },
+    { "id": "e-lysosome-resting-lysosome", "source": "lysosome-resting", "target": "lysosome", "type": "instance_of" }
   ]
 }
