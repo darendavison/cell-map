@@ -1020,6 +1020,51 @@
       ]
     },
     {
+      "id": "irp-ire-system",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "The IRP/IRE system — the iron thermostat, written on the messages",
+      "summary": "The cell's iron thermostat, written on the messages themselves: two iron-sensing proteins (IRP1, IRP2) grip hairpin structures (IREs) stamped onto iron-handling messages and decide, message by message, whether the cell builds more iron doors, more warehouse, or more export — without ever touching a gene's transcription. Where the hairpin sits decides what gripping does: a hairpin near the front (5′ end) blocks the ribosome from starting, so the protein is never made; hairpins near the back (3′ end) shield the message from the enzymes that would chew it up, so the message lives longer and more protein is made. The hands are the sensors: IRP1 carries an iron–sulfur cluster that, when iron is plentiful, turns it into an enzyme (cytosolic aconitase) that cannot grip RNA at all; IRP2 has no second job and is instead destroyed when iron is plentiful, by a ligase (FBXL5) whose own survival depends on iron and oxygen. Iron low → both hands grip → doors open, warehouse and export shut. Iron high → both hands let go or are destroyed → warehouse and export open, doors shut.",
+      "settings": [
+        { "label": "The hairpin", "value": "the IRE: a ~30-nucleotide stem-loop with a single bulged unpaired C in the stem and a six-letter loop reading CAGUGH (H = A, C or U); IREs are 65–80% identical across messages, each one >90% conserved across species", "tag": "FACT" },
+        { "label": "The 5′ brake", "value": "one IRE near the cap: an IRP gripping it blocks the small ribosomal subunit from starting — ferritin (FTH1, FTL), ferroportin, ALAS2, mitochondrial aconitase and HIF-2α are simply not made while iron is low", "tag": "FACT" },
+        { "label": "The 3′ shield", "value": "five IREs on the transferrin receptor (TfR1) message, in a ~700-nucleotide stability region: IRPs gripping them protect the message from being cut and degraded — more doors when starving, fewer when full; five copies make the response graded, not on/off", "tag": "FACT" },
+        { "label": "IRP1 — the shape-shifter", "value": "ACO1: with a [4Fe–4S] cluster it is cytosolic aconitase (citrate to isocitrate) and cannot bind RNA; lose the cluster and it flips shape into an IRE-binding protein — in most tissues most IRP1 sits in the enzyme form", "tag": "FACT" },
+        { "label": "IRP2 — the specialist", "value": "IREB2: no aconitase activity, a 73-amino-acid insertion, regulated purely by abundance — made constantly, destroyed when iron is plentiful; less abundant than IRP1 in most cells, strongest in intestine and brain; does most day-to-day IRE binding", "tag": "FACT" },
+        { "label": "FBXL5 — the executioner", "value": "the SCF ligase (SKP1–CUL1–FBXL5) that tags IRP2 for the proteasome; its N-terminal hemerythrin-like diiron domain senses iron and oxygen — iron/oxygen replete, FBXL5 levels rise more than ten-fold and IRP2 is destroyed; depleted, FBXL5 itself is destroyed and IRP2 accumulates", "tag": "FACT" },
+        { "label": "The HIF-2α coupling", "value": "HIF-2α's own message carries a 5′ IRE — IRP1 represses it when iron is low, so a cell short of iron cannot mount a full hypoxia response; IRP1 loss derepresses HIF-2α, drives EPO, and causes polycythemia in mice", "tag": "FACT" },
+        { "label": "What is not measured", "value": "IRP1 vs IRP2 share of IRE binding in the resting hepatocyte; per-message IRP occupancy at rest; TfR1 mRNA half-life change in hepatocytes specifically; the speed of the IRP1 cluster-loss flip in a living cell", "tag": "UNKNOWN" }
+      ],
+      "parts": ["irp1-shapeshifter", "irp2-specialist", "fbxl5-executioner", "ire-hairpin", "five-prime-brake", "three-prime-shield"]
+    },
+    { "id": "irp1-shapeshifter", "kind": "part", "parentId": "irp-ire-system", "label": "IRP1 — the shape-shifter", "summary": "ACO1: with its [4Fe–4S] cluster it is cytosolic aconitase and cannot bind RNA; lose the cluster (iron low, oxidative stress, nitric oxide) and it flips shape into an IRE-binding protein — in most tissues most IRP1 sits in the enzyme form" },
+    { "id": "irp2-specialist", "kind": "part", "parentId": "irp-ire-system", "label": "IRP2 — the specialist", "summary": "IREB2: no aconitase activity, a 73-amino-acid insertion, regulated purely by abundance — made constantly, destroyed by FBXL5 when iron is plentiful; less abundant than IRP1 in most cells, strongest in intestine and brain, and does most day-to-day IRE binding" },
+    { "id": "fbxl5-executioner", "kind": "part", "parentId": "irp-ire-system", "label": "FBXL5 — the executioner and the real sensor", "summary": "the SCF ubiquitin ligase that tags IRP2 for the proteasome; its hemerythrin-like diiron domain senses iron and oxygen — replete, FBXL5 is stable and IRP2 is destroyed; depleted, FBXL5 itself is destroyed and IRP2 accumulates; IRP2 does not sense iron, FBXL5 does" },
+    { "id": "ire-hairpin", "kind": "part", "parentId": "irp-ire-system", "label": "The IRE — the hairpin stamped on the message", "summary": "a ~30-nucleotide stem-loop: a stem with a single bulged unpaired C, topped by a six-letter loop CAGUGH; the bulged C and the loop are the grip points — change either and IRP binding collapses; 65–80% identical across messages, each one >90% conserved" },
+    { "id": "five-prime-brake", "kind": "part", "parentId": "irp-ire-system", "label": "The 5′ brake — one hairpin, translation stops", "summary": "one IRE near the cap of the ferritin, ferroportin, ALAS2, mitochondrial aconitase and HIF-2α messages: an IRP gripping it blocks the small ribosomal subunit from starting, so the protein is never made — fast, no new transcription needed, no message destroyed" },
+    { "id": "three-prime-shield", "kind": "part", "parentId": "irp-ire-system", "label": "The 3′ shield — five hairpins, the message lives", "summary": "five IREs on the TfR1 message in a ~700-nucleotide stability region: IRPs gripping them protect the message from the endonuclease that would cut it, so more TfR1 is made when iron is low — five copies make the response graded; DMT1's +IRE isoform and CDC14A are the other 3′ targets" },
+    {
+      "id": "labile-iron-pool",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: the labile iron pool — the iron the thermostat reads",
+      "settings": [
+        { "label": "Role", "value": "the small pool of free Fe²⁺ the cell actually senses: pool low → IRP1 loses its cluster and grips, FBXL5 is destroyed and IRP2 accumulates; pool high → IRP1 rebuilds its cluster and becomes aconitase, FBXL5 stabilises and destroys IRP2", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "irp-ire-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "The IRP/IRE system in the resting hepatocyte",
+      "settings": [
+        { "label": "Hands", "value": "mostly open — iron replete, so IRP1 is largely aconitase and IRP2 is kept low by FBXL5", "tag": "FACT" },
+        { "label": "5′ messages", "value": "translating — ferritin, ferroportin, ALAS2 and mitochondrial aconitase being made, warehouse growing", "tag": "FACT" },
+        { "label": "3′ messages", "value": "unshielded and turning over — TfR1 message cut and degraded, door count at its resting level", "tag": "FACT" },
+        { "label": "HIF-2α", "value": "unrepressed at the message level — the oxygen alarm is armed while iron is plentiful", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -1418,6 +1463,13 @@
     { "id": "e-ferritin-cage-lysosome", "source": "ferritin-cage", "target": "lysosome", "type": "sets", "label": "ferritinophagy: NCOA4 delivers the cage here for demolition — the cage is digested, the mineral dissolves, iron is released" },
     { "id": "e-ferritin-cage-heme-synthesis", "source": "ferritin-cage", "target": "heme-synthesis", "type": "sets", "label": "released iron feeds mitochondrial heme synthesis via mitoferrin — the cage's biggest customer in the liver" },
     { "id": "e-ferritin-cage-ferroptosis-route", "source": "ferritin-cage", "target": "ferroptosis-route", "type": "sets", "label": "ferritinophagy run too hard expands the labile iron pool past GPX4's guard — Fenton, lipid peroxidation, ferroptosis" },
-    { "id": "e-ferritin-resting-ferritin-cage", "source": "ferritin-resting", "target": "ferritin-cage", "type": "instance_of" }
+    { "id": "e-ferritin-resting-ferritin-cage", "source": "ferritin-resting", "target": "ferritin-cage", "type": "instance_of" },
+    { "id": "e-iron-handling-irp-ire-system", "source": "iron-handling", "target": "irp-ire-system", "type": "sets", "label": "the message-level half of iron control — reads the labile pool hepcidin cannot see" },
+    { "id": "e-labile-iron-pool-irp-ire-system", "source": "labile-iron-pool", "target": "irp-ire-system", "type": "activates", "label": "iron low → IRP1 flips to its gripping shape, FBXL5 destroyed, IRP2 accumulates; iron high → IRP1 back to aconitase, FBXL5 destroys IRP2" },
+    { "id": "e-irp-ire-system-ferritin-cage", "source": "irp-ire-system", "target": "ferritin-cage", "type": "sets", "label": "the thermostat sizes the warehouse — ferritin messages translated only when iron is high enough to justify building cages" },
+    { "id": "e-irp-ire-system-iron-handling", "source": "irp-ire-system", "target": "iron-handling", "type": "sets", "label": "doors, warehouse and export set message by message — TfR1 shielded when low, ferroportin blocked when low" },
+    { "id": "e-irp-ire-system-heme-synthesis", "source": "irp-ire-system", "target": "heme-synthesis", "type": "sets", "label": "ALAS2's 5′ IRE gates the heme line — no heme started without iron for its final step" },
+    { "id": "e-irp-ire-system-hif-oxygen-sensing", "source": "irp-ire-system", "target": "hif-oxygen-sensing", "type": "sets", "label": "HIF-2α's message carries a 5′ IRE — IRP1 represses the oxygen alarm when iron is low; IRP1 loss derepresses it and causes polycythemia" },
+    { "id": "e-irp-ire-resting-irp-ire-system", "source": "irp-ire-resting", "target": "irp-ire-system", "type": "instance_of" }
   ]
 }
