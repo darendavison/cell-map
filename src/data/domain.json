@@ -1119,6 +1119,61 @@
       ]
     },
     {
+      "id": "endoplasmic-reticulum",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "The endoplasmic reticulum — the folding floor, lipid workshop, and calcium tank",
+      "summary": "The cell's largest membrane system — one continuous network that is three workshops at once: the rough ER folds and proofreads every protein the cell sends out, the smooth ER makes lipids and houses the detox enzymes, and the whole network is the cell's calcium tank, with a stress alarm (the UPR) that can shut the line down or kill the cell when the folding queue backs up. The ER is continuous with the nuclear envelope, and it is the room where the secretory line (Mechanism 12), the CYP bench (Mechanism 18), and the proteasome's busiest feed (ERAD) all live.",
+      "settings": [
+        { "label": "The rough ER — entry and folding", "value": "ribosome-studded membranes: a new secretory protein's signal peptide is grabbed by SRP, the ribosome docks, and the chain threads through the Sec61 translocon into the lumen while it is still being made. BiP (HSPA5) binds the sticky patches and PDI staples disulfide bonds in the oxidising lumen", "tag": "FACT" },
+        { "label": "The proofreading desk", "value": "OST stamps a pre-built 14-sugar block (Glc3Man9GlcNAc2, from dolichol phosphate) onto asparagines in Asn-X-Ser/Thr sequons; glucosidases trim it to one glucose and calnexin/calreticulin grip exactly that form, holding the protein until it folds. UGGT re-adds the glucose for another try; mannosidases run a slow timer, and EDEM hands the failures to ERAD", "tag": "FACT" },
+        { "label": "The reject bin — ERAD", "value": "terminally misfolded proteins are pulled back across the membrane through the Hrd1 (SYVN1) ligase, ubiquitinated as they emerge, hauled out by the p97/VCP winch, and shredded by the proteasome (Mechanism 22) — the busiest single feed into the shredder in a secretory cell", "tag": "FACT" },
+        { "label": "The alarm — the UPR's three branches", "value": "BiP sits on IRE1, PERK and ATF6 holding them off; unfolded protein titrates BiP away and all three fire. IRE1 splices a 26-nucleotide intron out of XBP1 mRNA to order more folding capacity; PERK phosphorylates eIF2α, shutting down new translation, while ATF4 (and then CHOP) escape; ATF6 walks to the Golgi and is cut by S1P/S2P into an active transcription factor. Persistent stress flips the same three wires from repair to death", "tag": "FACT" },
+        { "label": "The smooth ER — lipids and the CYP bench", "value": "no ribosomes, but the enzymes that build phospholipids and cholesterol (HMGCR sits in this membrane), load ApoB100 with lipid via MTTP for VLDL, and run the CYP detox bench. Xenobiotic load grows the bench: phenobarbital makes the smooth ER the dominant cytoplasmic element of the rat hepatocyte within five days, strongest in zone 3", "tag": "FACT" },
+        { "label": "The calcium tank", "value": "lumen free Ca²⁺ ~100 µM to 1 mM against ~100 nM in the cytosol — a thousand-fold gradient. SERCA pumps two Ca²⁺ in per ATP and runs constantly against the leak (Sec61 is one leak route); IP3R opens on a hormone's IP3 signal and RyR on calcium itself. Calreticulin buffers the lumen (~25–50 Ca²⁺ per molecule) and is also a folding chaperone — drain the tank and folding fails", "tag": "FACT" },
+        { "label": "The contacts — MAMs and the Golgi exit", "value": "roughly 5–20% of the mitochondrial surface sits 10–30 nm from ER tubules (MAMs), held by MFN2, VAPB–PTPIP51 and the IP3R–GRP75–VDAC calcium bridge; calcium and phosphatidylserine cross the gap. Folded cargo leaves in COPII vesicles (Sar1 + Sec23/Sec24 inner coat, Sec13/Sec31 outer cage) for the Golgi; COPI brings escaped ER residents back", "tag": "FACT" },
+        { "label": "What is not measured", "value": "the fraction of newly made secretory proteins that fail folding and go to ERAD in a hepatocyte; the hepatocyte-specific resting ER Ca²⁺ concentration; hepatocyte-specific MAM coverage; which UPR branch dominates in the hepatocyte under a given load; the hours of unresolved stress before CHOP commits the cell; the ERAD share of the proteasome's load", "tag": "UNKNOWN" }
+      ],
+      "parts": ["rough-er-entry", "folding-qc", "erad-exit", "upr-sensors", "smooth-er-workshop", "calcium-store-and-mams"]
+    },
+    { "id": "rough-er-entry", "kind": "part", "parentId": "endoplasmic-reticulum", "label": "The rough ER — the entry door", "summary": "ribosome-studded membranes: the signal peptide is grabbed by SRP, the ribosome docks at the SRP receptor, and the chain threads through the Sec61 translocon into the lumen while it is still being made; signal peptidase cuts the label off inside. The ER is continuous with the nuclear envelope" },
+    { "id": "folding-qc", "kind": "part", "parentId": "endoplasmic-reticulum", "label": "Folding and proofreading — BiP, PDI, and the calnexin desk", "summary": "BiP binds exposed hydrophobic patches, PDI staples disulfide bonds in the oxidising lumen, and OST stamps a 14-sugar block (Glc3Man9GlcNAc2) onto Asn-X-Ser/Thr sequons; calnexin/calreticulin grip the single-glucose form and hold the protein until it folds — UGGT sends failures around again, mannosidases and EDEM run the clock" },
+    { "id": "erad-exit", "kind": "part", "parentId": "endoplasmic-reticulum", "label": "ERAD — the reject bin", "summary": "terminally misfolded proteins are pulled back across the membrane through the Hrd1 (SYVN1) ligase, ubiquitinated as they emerge, hauled out by the p97/VCP winch with Ufd1–Npl4, and shredded by the proteasome — the secretory line's reject bin empties into the shredder" },
+    { "id": "upr-sensors", "kind": "part", "parentId": "endoplasmic-reticulum", "label": "The UPR — three branches, one tripwire", "summary": "BiP holds IRE1, PERK and ATF6 off until unfolded protein titrates it away. IRE1 splices a 26-nucleotide intron out of XBP1 mRNA to order more capacity; PERK phosphorylates eIF2α, stopping new translation, while ATF4 and then CHOP escape; ATF6 walks to the Golgi and is cut by S1P/S2P. Persistent stress flips all three from repair to death" },
+    { "id": "smooth-er-workshop", "kind": "part", "parentId": "endoplasmic-reticulum", "label": "The smooth ER — lipid workshop and CYP bench", "summary": "no ribosomes, but the enzymes that build phospholipids and cholesterol (HMGCR sits here), load ApoB100 with lipid via MTTP for VLDL, and run the CYP detox bench. Xenobiotic load grows the bench — phenobarbital makes the smooth ER the dominant cytoplasmic element within five days, strongest in zone 3" },
+    { "id": "calcium-store-and-mams", "kind": "part", "parentId": "endoplasmic-reticulum", "label": "The calcium tank and the MAM handshake", "summary": "lumen Ca²⁺ ~100 µM–1 mM vs ~100 nM in the cytosol; SERCA pumps two Ca²⁺ per ATP against the leak, IP3R and RyR are the release valves, calreticulin buffers ~25–50 Ca²⁺ per molecule and doubles as a folding chaperone. At MAMs, 5–20% of the mitochondrial surface sits 10–30 nm away and calcium and lipids cross via IP3R–GRP75–VDAC" },
+    {
+      "id": "secretory-cargo-load",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: the stream of nascent secretory and membrane proteins",
+      "settings": [
+        { "label": "Role", "value": "every protein the liver sends out — albumin 10–15 g/day, clotting factors, complement, ApoB100 — threads into the rough ER as it is made; the load on the folding floor is set by what the secretory line is asked to produce", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "lipotoxic-load",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: fatty-acid overload that stresses the ER",
+      "settings": [
+        { "label": "Role", "value": "saturated fatty acids disturb the ER membrane and misfolded proteins pile up; all three UPR branches activate. In MASLD — nearly 30% of the global population — sustained lipotoxic ER stress tips the UPR from repair toward CHOP/JNK-driven death and fibrosis", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "endoplasmic-reticulum-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "The endoplasmic reticulum in the resting hepatocyte",
+      "settings": [
+        { "label": "Folding load", "value": "steady and heavy — albumin 10–15 g/day plus clotting factors and complement threading through Sec61, folded by BiP and the calnexin desk, shipped out in COPII vesicles; a fixed fraction of failures goes to ERAD", "tag": "FACT" },
+        { "label": "UPR state", "value": "quiet — BiP sits on IRE1, PERK and ATF6; the alarm's volume tracks the backlog, and at rest the backlog is small", "tag": "FACT" },
+        { "label": "Smooth ER", "value": "sized to the xenobiotic load — the CYP bench is staffed for the resting drug and toxin traffic; it grows within days if the load rises (phenobarbital), strongest in zone 3", "tag": "FACT" },
+        { "label": "Calcium tank", "value": "full — lumen ~100 µM to 1 mM against ~100 nM cytosolic, held by SERCA against the leak; IP3R puffs release calcium on hormonal signal, some crossing the MAM gap into the mitochondrion", "tag": "FACT" },
+        { "label": "Couplings", "value": "secretion (M12) is the cargo this floor folds; the proteasome (M22) eats its rejects via ERAD; the CYP cycle (M18) runs on its smooth-ER bench; the mitochondrion (M17) takes its calcium and lipids across the MAM gap; lipid handling (M11) builds its lipids and loads VLDL here; cell death (M16) is the UPR flip when the backlog does not clear", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -1534,6 +1589,17 @@
     { "id": "e-protein-secretion-proteasome", "source": "protein-secretion", "target": "proteasome", "type": "sets", "label": "ERAD: misfolded ER proteins are retrotranslocated through Hrd1, ubiquitinated, extracted by p97/VCP and shredded here — the secretory line's reject bin empties into this machine" },
     { "id": "e-proteasome-lysosome", "source": "proteasome", "target": "lysosome", "type": "sets", "label": "the other disposal route — tagged single proteins come here, bulk cargo and whole organelles go to the lysosome; the ubiquitin code chooses: K48 points here, K63 and cargo receptors point there" },
     { "id": "e-proteasome-cell-death-survival", "source": "proteasome", "target": "cell-death-survival", "type": "sets", "label": "destroys IκB, the brake holding NF-κB — shredding the brake frees the survival signal; block the proteasome and NF-κB stays locked up" },
-    { "id": "e-proteasome-resting-proteasome", "source": "proteasome-resting", "target": "proteasome", "type": "instance_of" }
+    { "id": "e-proteasome-resting-proteasome", "source": "proteasome-resting", "target": "proteasome", "type": "instance_of" },
+    { "id": "e-secretory-cargo-load-endoplasmic-reticulum", "source": "secretory-cargo-load", "target": "endoplasmic-reticulum", "type": "activates", "label": "the cargo stream — albumin, clotting factors, complement, ApoB100 thread into the rough ER as they are made; the folding floor's load is set by what the secretory line is asked to produce" },
+    { "id": "e-lipotoxic-load-endoplasmic-reticulum", "source": "lipotoxic-load", "target": "endoplasmic-reticulum", "type": "activates", "label": "fatty-acid overload stresses the ER — saturated fats disturb the membrane, misfolded proteins pile up, all three UPR branches fire; sustained, the alarm tips toward death" },
+    { "id": "e-xenobiotic-load-endoplasmic-reticulum", "source": "xenobiotic-load", "target": "endoplasmic-reticulum", "type": "sets", "label": "xenobiotic load grows the bench — the smooth ER proliferates to house more CYPs, strongest in zone 3; phenobarbital makes it the dominant cytoplasmic element within five days" },
+    { "id": "e-endoplasmic-reticulum-protein-secretion", "source": "endoplasmic-reticulum", "target": "protein-secretion", "type": "sets", "label": "the folding floor of the secretory line — cargo folded and proofread here leaves in COPII vesicles for the Golgi; the line's capacity is this floor's folding capacity" },
+    { "id": "e-endoplasmic-reticulum-proteasome", "source": "endoplasmic-reticulum", "target": "proteasome", "type": "sets", "label": "ERAD: misfolded ER proteins are retrotranslocated through Hrd1, ubiquitinated, extracted by p97/VCP and shredded here — the secretory line's reject bin empties into this machine" },
+    { "id": "e-endoplasmic-reticulum-mitochondrion", "source": "endoplasmic-reticulum", "target": "mitochondrion", "type": "sets", "label": "MAMs: calcium crosses IP3R–GRP75–VDAC into the mitochondrion and phosphatidylserine crosses to be made into PE — the handshake is also the death route, when leaked calcium overloads the mitochondrion" },
+    { "id": "e-endoplasmic-reticulum-cyp-catalytic-cycle", "source": "endoplasmic-reticulum", "target": "cyp-catalytic-cycle", "type": "sets", "label": "the CYPs sit in the smooth ER membrane with POR beside them — the cycle's home is this membrane, and the bench grows with the work" },
+    { "id": "e-endoplasmic-reticulum-lipid-handling", "source": "endoplasmic-reticulum", "target": "lipid-handling", "type": "sets", "label": "phospholipids and cholesterol are made in the ER membrane and ApoB100 is lipidated by MTTP in the lumen — if loading fails, ApoB100 is degraded by ERAD and no VLDL leaves" },
+    { "id": "e-endoplasmic-reticulum-apap-handling", "source": "endoplasmic-reticulum", "target": "apap-handling", "type": "sets", "label": "APAP's second death route — ER stress and UPR activation are overt 12 h after a toxic dose, CHOP up; CHOP-knockout mice survive doses that kill wild-type, with APAP metabolism unchanged" },
+    { "id": "e-endoplasmic-reticulum-cell-death-survival", "source": "endoplasmic-reticulum", "target": "cell-death-survival", "type": "sets", "label": "the UPR flip: persistent stress kills through PERK→ATF4→CHOP and IRE1→JNK, and calcium leaking from the stressed ER opens the mitochondrial MPT pore" },
+    { "id": "e-endoplasmic-reticulum-resting-endoplasmic-reticulum", "source": "endoplasmic-reticulum-resting", "target": "endoplasmic-reticulum", "type": "instance_of" }
   ]
 }
