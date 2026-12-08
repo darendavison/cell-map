@@ -1065,6 +1065,60 @@
       ]
     },
     {
+      "id": "proteasome",
+      "kind": "mechanism_template",
+      "parentId": "hepatocyte",
+      "label": "The proteasome — the cell's general-purpose shredder",
+      "summary": "The cell's general-purpose shredder: a ~2.5-megadalton barrel-shaped machine that eats single proteins one at a time, but only proteins tagged with a chain of ubiquitin, and only after its cap has unfolded them and stripped the tag off for reuse. The shredder itself is two parts: a hollow barrel (the 20S core, four stacked rings, 28 subunits) whose three cutting blades sit sealed inside, and a cap (the 19S regulatory particle, 19 subunits) that reads the ticket, pulls the tag off, spends ATP to unfold the protein into a thread, and opens the barrel's gate. The machine does not choose its victims — the choice is made upstream by the 600+ E3 ligases that decide which proteins get tagged. Four of those ligases are already on the map: VHL tags HIF, β-TrCP tags β-catenin, FBXL5 tags IRP2, HERC2 tags NCOA4. This board is the machine all four of them feed.",
+      "settings": [
+        { "label": "The barrel", "value": "the 20S core particle, ~700 kDa: four stacked rings α7β7β7α7, 28 subunits, ~150 Å long × ~115 Å wide; the outer α-rings form a ~13 Å gate sealed by α-subunit tails, so no folded protein wanders in by accident — the blades are locked inside the box", "tag": "FACT" },
+        { "label": "The three blades", "value": "β1/PSMB6 caspase-like (cuts after acidic residues), β2/PSMB7 trypsin-like (after basic residues), β5/PSMB5 chymotrypsin-like (after hydrophobic residues) — β5 is the rate-limiting blade and the drug target; all three cut with an N-terminal threonine (Thr1); six cutting sites per barrel", "tag": "FACT" },
+        { "label": "The cap", "value": "the 19S regulatory particle, ~900 kDa, 19 subunits: the base holds six AAA+ ATPases (Rpt1–Rpt6) plus ubiquitin receptors Rpn1, Rpn10, Rpn13; the lid holds Rpn11, the deubiquitinase. One cap makes the 26S proteasome (~2.5 MDa); two caps make the 30S. The cap catches the chain, strips it, unfolds the protein with ATP, and pries the gate open", "tag": "FACT" },
+        { "label": "The tag", "value": "ubiquitin: 76 amino acids, ~8.6 kDa, four human genes (UBB, UBC, UBA52, RPS27A); attached to a target lysine via its C-terminal glycine (Gly76). The chain's link decides the fate: K48-linked chains mean destroy, K63 chains mean signal — same tag, different link, different fate", "tag": "FACT" },
+        { "label": "The tagging line", "value": "E1 activates ubiquitin with ATP (humans have two ubiquitin E1s, UBA1 and UBA6) → E2 carries it (~40 E2s) → E3 ligase transfers it onto the target (>600 E3s, each with its own target list — the specificity lives here). Three E3 families: RING, HECT, RBR; the SCF complexes (VHL, β-TrCP, FBXL5) are RING-type", "tag": "FACT" },
+        { "label": "The chain code", "value": "a K48-linked chain of at least four ubiquitins is the minimum ticket for efficient recognition — four stamps or the shredder will not take it; longer chains bind tighter. About 100 deubiquitinases (DUBs) can erase the tag, and Rpn11 on the lid strips the whole chain as the substrate enters — the tag is recyclable, the protein is not. Nobel Prize 2004 (Ciechanover, Hershko, Rose)", "tag": "FACT" },
+        { "label": "The adaptors", "value": "VHL tags HIF when oxygen is high; SCF–β-TrCP tags β-catenin when Wnt is off; SCF–FBXL5 tags IRP2 when iron is high (and FBXL5 itself is shredded when iron falls); HERC2 tags NCOA4 when iron is high. Four adaptors, four signals, one shredder — the adaptors are the specificity, the proteasome is the shared execution", "tag": "FACT" },
+        { "label": "What is not measured", "value": "ATP cost per substrate degraded (no fixed number — depends on substrate stability and length); number of proteasomes per hepatocyte; degradation speed per endogenous hepatocyte substrate in vivo; the exact proteasome-vs-lysosome split of hepatocyte protein turnover", "tag": "UNKNOWN" }
+      ],
+      "parts": ["ubiquitin-tag", "e1-e2-e3-cascade", "twenty-s-core", "nineteen-s-cap", "adaptors-on-map", "immunoproteasome"]
+    },
+    { "id": "ubiquitin-tag", "kind": "part", "parentId": "proteasome", "label": "Ubiquitin — the tag", "summary": "76 amino acids, ~8.6 kDa, four human genes (UBB, UBC, UBA52, RPS27A); attached to a target lysine through its C-terminal glycine (Gly76). One ubiquitin is a label, a chain is a signal — K48-linked chains mean destroy, K63 chains mean signal; a chain of at least four is the minimum ticket" },
+    { "id": "e1-e2-e3-cascade", "kind": "part", "parentId": "proteasome", "label": "E1 → E2 → E3 — the tagging line", "summary": "E1 activates ubiquitin with ATP (UBA1, UBA6) → E2 carries it (~40 E2s) → E3 ligase transfers it onto the target (>600 E3s, each with its own list — the specificity lives here). RING, HECT and RBR families; the SCF complexes (VHL, β-TrCP, FBXL5) are RING-type" },
+    { "id": "twenty-s-core", "kind": "part", "parentId": "proteasome", "label": "The 20S core — the shredding barrel", "summary": "~700 kDa, four stacked rings α7β7β7α7, 28 subunits, ~150 Å × ~115 Å; the outer α-rings seal a ~13 Å gate so no folded protein wanders in; the three blades (β1 caspase-like, β2 trypsin-like, β5 chymotrypsin-like) sit sealed inside and all cut with an N-terminal threonine" },
+    { "id": "nineteen-s-cap", "kind": "part", "parentId": "proteasome", "label": "The 19S cap — the gatekeeper that unfolds", "summary": "~900 kDa, 19 subunits: the base holds six AAA+ ATPases (Rpt1–Rpt6) plus ubiquitin receptors Rpn1, Rpn10, Rpn13; the lid holds Rpn11, the deubiquitinase. Catches the chain, strips it for reuse, spends ATP to unfold the protein, and pries the barrel's gate open" },
+    { "id": "adaptors-on-map", "kind": "part", "parentId": "proteasome", "label": "The adaptors already on the map", "summary": "VHL tags HIF when oxygen is high; SCF–β-TrCP tags β-catenin when Wnt is off; SCF–FBXL5 tags IRP2 when iron is high; HERC2 tags NCOA4 when iron is high. Four adaptors, four signals, one shredder" },
+    { "id": "immunoproteasome", "kind": "part", "parentId": "proteasome", "label": "The immunoproteasome — the swap-in blades", "summary": "in blood cells and under interferon-γ, the three blades are swapped for inducible versions — β1i/LMP2 (PSMB9), β2i/MECL-1 (PSMB10), β5i/LMP7 (PSMB8) — changing the cut pattern so peptides fit MHC class I; mixed intermediate proteasomes are roughly one-third to one-half of the liver's proteasome content" },
+    {
+      "id": "ubiquitinated-protein-load",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: the stream of ubiquitinated proteins",
+      "settings": [
+        { "label": "Role", "value": "every tagged protein in the cell — HIF from VHL, β-catenin from β-TrCP, IRP2 from FBXL5, NCOA4 from HERC2, misfolded ER proteins from ERAD — arrives here as a K48-chained substrate; the load is set by the adaptors, the capacity by how many proteasomes the cell has", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "bortezomib",
+      "kind": "external_factor",
+      "parentId": "hepatocyte",
+      "label": "Input: bortezomib — the drug that jams the blades",
+      "settings": [
+        { "label": "Role", "value": "first proteasome inhibitor, FDA-approved 13 May 2003 for multiple myeloma; a boronic acid that reversibly binds β5's Thr1 and blocks the chymotrypsin-like cut. Myeloma cells die because their secretory load is enormous — jam the shredder and misfolded proteins pile up until the UPR flips to apoptosis; resistance arrives via PSMB5 pocket mutations (first reported: Ala49Val)", "tag": "FACT" }
+      ]
+    },
+    {
+      "id": "proteasome-resting",
+      "kind": "instance",
+      "parentId": "hepatocyte",
+      "label": "The proteasome in the resting hepatocyte",
+      "settings": [
+        { "label": "Load", "value": "steady — the secretory line's ERAD rejects, short-lived regulators (HIF, β-catenin, IRP2) and the daily turnover of damaged proteins, all arriving K48-tagged", "tag": "FACT" },
+        { "label": "Blades", "value": "mixed — roughly one-third to one-half of the liver's proteasomes carry one or two immunoproteasome subunits, the rest constitutive", "tag": "FACT" },
+        { "label": "Capacity", "value": "not limiting at rest — the shredder keeps up with the adaptors; it becomes limiting when ERAD overload or a drug jam raises the load past what the caps can unfold", "tag": "INFERENCE" },
+        { "label": "HIF", "value": "near zero — oxygen replete, VHL tags it, the proteasome shreds it in under 5 minutes", "tag": "FACT" }
+      ]
+    },
+    {
       "id": "amino-acid-supply",
       "kind": "external_factor",
       "parentId": "hepatocyte",
@@ -1470,6 +1524,16 @@
     { "id": "e-irp-ire-system-iron-handling", "source": "irp-ire-system", "target": "iron-handling", "type": "sets", "label": "doors, warehouse and export set message by message — TfR1 shielded when low, ferroportin blocked when low" },
     { "id": "e-irp-ire-system-heme-synthesis", "source": "irp-ire-system", "target": "heme-synthesis", "type": "sets", "label": "ALAS2's 5′ IRE gates the heme line — no heme started without iron for its final step" },
     { "id": "e-irp-ire-system-hif-oxygen-sensing", "source": "irp-ire-system", "target": "hif-oxygen-sensing", "type": "sets", "label": "HIF-2α's message carries a 5′ IRE — IRP1 represses the oxygen alarm when iron is low; IRP1 loss derepresses it and causes polycythemia" },
-    { "id": "e-irp-ire-resting-irp-ire-system", "source": "irp-ire-resting", "target": "irp-ire-system", "type": "instance_of" }
+    { "id": "e-irp-ire-resting-irp-ire-system", "source": "irp-ire-resting", "target": "irp-ire-system", "type": "instance_of" },
+    { "id": "e-ubiquitinated-protein-load-proteasome", "source": "ubiquitinated-protein-load", "target": "proteasome", "type": "activates", "label": "the load it eats — every K48-tagged protein in the cell arrives here; the load is set by the adaptors, the capacity by how many proteasomes the cell has" },
+    { "id": "e-bortezomib-proteasome", "source": "bortezomib", "target": "proteasome", "type": "inhibits", "label": "jams the blades — reversibly binds β5's Thr1 and blocks the chymotrypsin-like cut; myeloma cells die because their secretory load leaves no slack" },
+    { "id": "e-hif-oxygen-sensing-proteasome", "source": "hif-oxygen-sensing", "target": "proteasome", "type": "sets", "label": "VHL sends tagged HIF here — oxygen high, HIF hydroxylated, tagged, shredded in under 5 minutes; block the proteasome and HIF accumulates even in full oxygen" },
+    { "id": "e-wnt-beta-catenin-proteasome", "source": "wnt-beta-catenin", "target": "proteasome", "type": "sets", "label": "β-TrCP sends tagged β-catenin here — Wnt off, β-catenin phosphorylated, tagged, shredded; Wnt switches the shredder off locally and the zone map is drawn" },
+    { "id": "e-irp-ire-system-proteasome", "source": "irp-ire-system", "target": "proteasome", "type": "sets", "label": "FBXL5 sends tagged IRP2 here when iron is high — and FBXL5 itself is shredded here when iron falls; the thermostat's hands are both proteasome-regulated" },
+    { "id": "e-ferritin-cage-proteasome", "source": "ferritin-cage", "target": "proteasome", "type": "sets", "label": "HERC2 sends tagged NCOA4 here when iron is high, closing the ferritinophagy tap — and the empty cage is degraded here after ferroportin-driven export" },
+    { "id": "e-protein-secretion-proteasome", "source": "protein-secretion", "target": "proteasome", "type": "sets", "label": "ERAD: misfolded ER proteins are retrotranslocated through Hrd1, ubiquitinated, extracted by p97/VCP and shredded here — the secretory line's reject bin empties into this machine" },
+    { "id": "e-proteasome-lysosome", "source": "proteasome", "target": "lysosome", "type": "sets", "label": "the other disposal route — tagged single proteins come here, bulk cargo and whole organelles go to the lysosome; the ubiquitin code chooses: K48 points here, K63 and cargo receptors point there" },
+    { "id": "e-proteasome-cell-death-survival", "source": "proteasome", "target": "cell-death-survival", "type": "sets", "label": "destroys IκB, the brake holding NF-κB — shredding the brake frees the survival signal; block the proteasome and NF-κB stays locked up" },
+    { "id": "e-proteasome-resting-proteasome", "source": "proteasome-resting", "target": "proteasome", "type": "instance_of" }
   ]
 }
